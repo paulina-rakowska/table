@@ -1,0 +1,144 @@
+{
+    "products":[
+                {
+                    "productName": "Laptop", 
+                    "category": "Electronics", 
+                    "price": 999.99, 
+                    "stock": 25, 
+                    "rating": 4.5
+                },
+                {
+                    "productName": "Smartphone", 
+                    "category": "Electronics", 
+                    "price": 699.99, 
+                    "stock": 50, 
+                    "rating": 4.2
+                }, 
+                {
+                    "productName": "Headphones", 
+                    "category": "Electronics", 
+                    "price": 199.99, 
+                    "stock": 100, 
+                    "rating": 4.7
+                },
+                {
+                    "productName": "Coffee Maker", 
+                    "category": "Home Appliances", 
+                    "price": 49.99, 
+                    "stock": 30, 
+                    "rating": 4.1
+                },
+                {
+                    "productName": "Blender", 
+                    "category": "Home Appliances", 
+                    "price": 89.99, 
+                    "stock": 20, 
+                    "rating": 3.9
+                },
+                {
+                    "productName": "Microwave Oven", 
+                    "category": "Home Appliances", 
+                    "price": 129.99, 
+                    "stock": 15, 
+                    "rating": 4.0
+                },
+                {
+                    "productName": "Office Chair", 
+                    "category": "Furniture", 
+                    "price": 149.99, 
+                    "stock": 10, 
+                    "rating": 4.3
+                },       
+                {
+                    "productName": "Desk Lamp", 
+                    "category": "Furniture", 
+                    "price": 39.99, 
+                    "stock": 60, 
+                    "rating": 4.4
+                },
+                {
+                    "productName": "Dining Table", 
+                    "category": "Furniture", 
+                    "price": 299.99, 
+                    "stock": 5, 
+                    "rating": 4.6
+                },
+                {
+                    "productName": "Running Shoes", 
+                    "category": "Sportswear", 
+                    "price": 79.99, 
+                    "stock": 40, 
+                    "rating": 4.8
+                },
+                {
+                    "productName": "Yoga Mat", 
+                    "category": "Sportswear", 
+                    "price": 29.99, 
+                    "stock": 80, 
+                    "rating": 4.2
+                },
+                {
+                    "productName": "Tennis Racket", 
+                    "category": "Sportswear", 
+                    "price": 109.99, 
+                    "stock": 12, 
+                    "rating": 4.5
+                },
+                {
+                    "productName": "Washing Machine", 
+                    "category": "Home Appliances", 
+                    "price": 499.99, 
+                    "stock": 7, 
+                    "rating": 4.0
+                },
+                {
+                    "productName": "Refrigerator", 
+                    "category": "Home Appliances", 
+                    "price": 899.99, 
+                    "stock": 3, 
+                    "rating": 4.4
+                },
+                {
+                    "productName": "Electric Kettle", 
+                    "category": "Home Appliances", 
+                    "price": 24.99, 
+                    "stock": 100, 
+                    "rating": 3.8
+                },
+                {
+                    "productName": "Sofa", 
+                    "category": "Furniture", 
+                    "price": 599.99, 
+                    "stock": 2, 
+                    "rating": 4.7
+                },
+                {
+                    "productName": "Bookshelf", 
+                    "category": "Furniture", 
+                    "price": 119.99, 
+                    "stock": 15, 
+                    "rating": 4.5
+                },
+                {
+                    "productName": "Wireless Mouse", 
+                    "category": "Electronics", 
+                    "price": 29.99, 
+                    "stock": 75, 
+                    "rating": 4.3
+                },
+                {
+                    "productName": "Gaming Console", 
+                    "category": "Electronics", 
+                    "price": 399.99, 
+                    "stock": 10, 
+                    "rating": 4.6
+                },
+                {
+                    "productName": "Basketball", 
+                    "category": "Sportswear", 
+                    "price": 25.99, 
+                    "stock": 30, 
+                    "rating": 4.1
+                }
+    ]
+}
