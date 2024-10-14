@@ -1,18 +1,30 @@
-const fs = require('fs');
+async function fetchData() {
+    let response = await fetch('products.json').catch((error) => {
+        return console.log(error);
+    });
+    const jsonData = await response.json();
+    const products = await jsonData.products;
+    return products;
+}
 
-fs.readFile('products.json', 'utf8', (err, data) => {
-    if (err) {
-        console.error('Error reading the file:', err);
-        return;
-    }
-
+const fetchProducts = (async()=>{
     try {
-        const jsonData = JSON.parse(data);
-
-        const products = jsonData.products;
-
-        console.table(products);
+        let products = await fetchData();
+        let tableOutput = document.querySelector("#productData");
+        if(products) {
+            let productData = '';
+            for(let product of products){
+                productData += `<tr>
+                                    <td>${product.productName}</td>
+                                    <td>${product.category}</td>
+                                    <td>${product.price}</td>
+                                    <td>${product.stock}</td>
+                                    <td>${product.rating}</td>
+                                </tr>`;
+            }
+            tableOutput.innerHTML = productData;
+        }
     } catch (err) {
         console.error('Error parsing JSON data:', err);
     }
-});
+})();
