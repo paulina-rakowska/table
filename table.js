@@ -21,6 +21,7 @@ const fetchProducts = (async()=>{
                                     <td>${product.price}</td>
                                     <td>${product.stock}</td>
                                     <td>${product.rating}</td>
+                                    <td>${product.productionDate}</td>
                                 </tr>`;
             }
             tableOutput.innerHTML = productData;

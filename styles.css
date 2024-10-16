@@ -56,19 +56,21 @@ table select:focus{
 table img{
 	width:  60%;
 }
-.tab-column.sorttable_sorted_reverse::after {
-    background-image: url('images/arrow-up.svg');
-    width: 20px;
-	height: 20px;
-    display: inline-block;
-}
-.tab-column::after {
+.tab-column[aria-sort="descending"]::after {
     background-image: url('images/arrow-down.svg');
     width: 20px;
 	height: 20px;
     display: inline-block;
 	content: "";
-
+	vertical-align: bottom;
+}
+.tab-column[aria-sort="ascending"]::after {
+    background-image: url('images/arrow-up.svg');
+    width: 20px;
+	height: 20px;
+    display: inline-block;
+	content: "";
+	vertical-align: bottom;
 }
 table.sortable thead {
     background-color:#eee;
@@ -80,7 +82,7 @@ table.sortable thead {
 }
 table.sortable th {
 	border:  thin solid #d4d4d4;
-	padding: 10px 0;
+	padding: 12px 15px;
 	cursor: pointer;
 }
 table.sortable th span {
