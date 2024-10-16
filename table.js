@@ -13,8 +13,9 @@ const fetchProducts = (async()=>{
         let tableOutput = document.querySelector("#productData");
         if(products) {
             let productData = '';
-            for(let product of products){
+            for(let [index, product] of products.entries()){
                 productData += `<tr>
+                                    <td>${index+1}</td>
                                     <td>${product.productName}</td>
                                     <td>${product.category}</td>
                                     <td>${product.price}</td>
