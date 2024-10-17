@@ -1,6 +1,7 @@
 {
     "products":[
                 {
+                    "index": 1,
                     "productName": "Laptop", 
                     "category": "Electronics", 
                     "price": 999.99, 
@@ -9,6 +10,7 @@
                     "productionDate": "2023-01-22"
                 },
                 {
+                    "index": 2,
                     "productName": "Smartphone", 
                     "category": "Electronics", 
                     "price": 699.99, 
@@ -17,6 +19,7 @@
                     "productionDate": "2024-06-19"
                 }, 
                 {
+                    "index": 3,
                     "productName": "Headphones", 
                     "category": "Electronics", 
                     "price": 199.99, 
@@ -25,6 +28,7 @@
                     "productionDate": "2019-03-08"
                 },
                 {
+                    "index": 4,
                     "productName": "Coffee Maker", 
                     "category": "Home Appliances", 
                     "price": 49.99, 
@@ -33,6 +37,7 @@
                     "productionDate": "2021-09-15"
                 },
                 {
+                    "index": 5,
                     "productName": "Blender", 
                     "category": "Home Appliances", 
                     "price": 89.99, 
@@ -41,6 +46,7 @@
                     "productionDate": "2022-07-04"
                 },
                 {
+                    "index": 6,
                     "productName": "Microwave Oven", 
                     "category": "Home Appliances", 
                     "price": 129.99, 
@@ -49,6 +55,7 @@
                     "productionDate": "2020-08-26"
                 },
                 {
+                    "index": 7,
                     "productName": "Office Chair", 
                     "category": "Furniture", 
                     "price": 149.99, 
@@ -57,6 +64,7 @@
                     "productionDate": "2021-03-21"
                 },       
                 {
+                    "index": 8,
                     "productName": "Desk Lamp", 
                     "category": "Furniture", 
                     "price": 39.99, 
@@ -65,6 +73,7 @@
                     "productionDate": "2018-11-12"
                 },
                 {
+                    "index": 9,
                     "productName": "Dining Table", 
                     "category": "Furniture", 
                     "price": 299.99, 
@@ -73,6 +82,7 @@
                     "productionDate": "2017-11-30"
                 },
                 {
+                    "index": 10,
                     "productName": "Running Shoes", 
                     "category": "Sportswear", 
                     "price": 79.99, 
@@ -81,6 +91,7 @@
                     "productionDate": "2024-09-18"
                 },
                 {
+                    "index": 11,
                     "productName": "Yoga Mat", 
                     "category": "Sportswear", 
                     "price": 29.99, 
@@ -89,6 +100,7 @@
                     "productionDate": "2023-12-14"
                 },
                 {
+                    "index": 12,
                     "productName": "Tennis Racket", 
                     "category": "Sportswear", 
                     "price": 109.99, 
@@ -97,6 +109,7 @@
                     "productionDate": "2014-05-09"
                 },
                 {
+                    "index": 13,
                     "productName": "Washing Machine", 
                     "category": "Home Appliances", 
                     "price": 499.99, 
@@ -105,6 +118,7 @@
                     "productionDate": "2016-07-13"
                 },
                 {
+                    "index": 14,
                     "productName": "Refrigerator", 
                     "category": "Home Appliances", 
                     "price": 899.99, 
@@ -113,6 +127,7 @@
                     "productionDate": "2015-04-28"
                 },
                 {
+                    "index": 15,
                     "productName": "Electric Kettle", 
                     "category": "Home Appliances", 
                     "price": 24.99, 
@@ -121,6 +136,7 @@
                     "productionDate": "2019-05-04"
                 },
                 {
+                    "index": 16,
                     "productName": "Sofa", 
                     "category": "Furniture", 
                     "price": 599.99, 
@@ -129,6 +145,7 @@
                     "productionDate": "2022-10-31"
                 },
                 {
+                    "index": 17,
                     "productName": "Bookshelf", 
                     "category": "Furniture", 
                     "price": 119.99, 
@@ -137,6 +154,7 @@
                     "productionDate": "2021-02-05"
                 },
                 {
+                    "index": 18,
                     "productName": "Wireless Mouse", 
                     "category": "Electronics", 
                     "price": 29.99, 
@@ -145,6 +163,7 @@
                     "productionDate": "2023-07-12"
                 },
                 {
+                    "index": 19,
                     "productName": "Gaming Console", 
                     "category": "Electronics", 
                     "price": 399.99, 
@@ -153,6 +172,7 @@
                     "productionDate": "2018-01-05"
                 },
                 {
+                    "index": 20,
                     "productName": "Basketball", 
                     "category": "Sportswear", 
                     "price": 25.99, 
