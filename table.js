@@ -32,7 +32,8 @@ const fetchProducts = (async()=>{
         let products = await fetchData();
         if(products) {
             getTable(products);
-            attachEvents(products); 
+            attachSortEvents(products); 
+            getCategories(products);
         }
     } catch (err) {
         console.error('Error parsing JSON data:', err);

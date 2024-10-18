@@ -10,7 +10,7 @@ body{
 	color: #555;
 }
 
-table{
+table, nav{
 	width:  1000px;
 	margin: 30px auto;
 }
@@ -87,4 +87,9 @@ table.sortable th {
 }
 table.sortable th span {
 	display: none;
+}
+.tab-category-dropdown {
+	padding: 12px 15px;
+	font-weight: bold;
+	color: #666666;
 }

@@ -25,12 +25,17 @@ function sortData(data, param, direction = "ascending") {
 };
 function resetButtons(event) {
     [...tableHeaders].map((header) => {
-      if (header !== event.target) {
+      if(event) {
+        if (header !== event.target) {
+          header.removeAttribute("aria-sort");
+        }
+      }
+      else {
         header.removeAttribute("aria-sort");
       }
     });
 };
-function attachEvents(products) {
+function attachSortEvents(products) {
     [...tableHeaders].map((header) => {
         header.addEventListener("click", (e) => {
           resetButtons(e);
