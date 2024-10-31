@@ -1,22 +1,25 @@
-const getCategories = (products) => {
+const getCategories = () => {
     let categoryColumns = document.querySelectorAll(".sortable [data-attr='category']");
     const allCategories = [...categoryColumns].map((categoryColumn) => categoryColumn.textContent);
     const uniqueCategories = [...new Set(allCategories)];
     const categorySelect = document.querySelector('.tab-category-dropdown');
     Object.keys(uniqueCategories).map(key => categorySelect.add(new Option(uniqueCategories[key], parseInt(key)+1 )));
-    attachFilterEvents(categorySelect, products);
+    attachFilterEvents(categorySelect, tableProducts);
 }
-const onCategoryChange = (categorySelect, products) => {
+const onCategoryChange = (categorySelect) => {
         if(categorySelect.value != 0){
+            console.log("selected category");
             let filterText = categorySelect.options[categorySelect.selectedIndex].innerText;
-            let filteredData = products.filter((product) => (product.category == filterText));
+            let filteredData = allSortedData?.filter((product) => (product.category == filterText));
+            tableProducts = filteredData;
             tableOutput.innerHTML = '';
-            getTable(filteredData);
         }
         else {
-            getTable(products);
+            console.log("all categories");
+            tableProducts = allSortedData;
         }
+        getTable(tableProducts);
 }
-const attachFilterEvents = (categorySelect, products) => {
-    categorySelect.addEventListener("change", (e) => onCategoryChange(categorySelect, products));
+const attachFilterEvents = (categorySelect) => {
+    categorySelect.addEventListener("change", (e) => onCategoryChange(categorySelect));
 }

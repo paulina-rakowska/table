@@ -1,5 +1,6 @@
 const tableOutput = document.getElementById("productData");
 const tableHeaders = document.querySelectorAll(".tab-column");
+let allSortedData = null;
 
 async function fetchData() {
     let response = await fetch('products.json').catch((error) => {
@@ -29,11 +30,11 @@ function getTable(products) {
   
 const fetchProducts = (async()=>{
     try {
-        let products = await fetchData();
-        if(products) {
-            getTable(products);
-            attachSortEvents(products); 
-            getCategories(products);
+        tableProducts = await fetchData();
+        if(tableProducts) {
+            getTable(tableProducts);
+            attachSortEvents(); 
+            getCategories();
         }
     } catch (err) {
         console.error('Error parsing JSON data:', err);
