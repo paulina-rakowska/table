@@ -1,4 +1,7 @@
 import { renderTable } from './table.js';
+import { sortData } from './sort.js';
+import { filterData } from './filter.js';
+
 const state = {
   products: [],         // All products fetched from JSON
   displayedProducts: [], // Products currently being shown
@@ -16,20 +19,10 @@ const updateState = (key, value) => {
 // Update displayed products based on current state
 const setDisplayedProducts = () => {
   // Sort products
-  let sortedProducts = state.products.sort((a, b) => {
-    const param = state.sortKey;
-    if (state.sortOrder === 'ascending') {
-      return a[param] < b[param] ? -1 : a[param] > b[param] ? 1 : 0;
-    } else {
-      return a[param] > b[param] ? -1 : a[param] < b[param] ? 1 : 0;
-    }
-  });
+  let sortedProducts = sortData();
+
   // Filter by category
-  const categorySelect = document.querySelector('.tab-category-dropdown');
-  let filterText = categorySelect.options[state.selectedCategory].innerText;
-  let filteredProducts = state.selectedCategory !== 0 
-    ? sortedProducts.filter(product => product.category === filterText)
-    : sortedProducts;
+  let filteredProducts = filterData(sortedProducts);
   state.displayedProducts = filteredProducts;
 };
 

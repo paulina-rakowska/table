@@ -1,5 +1,17 @@
-import { updateState, applyStateModification } from './state.js';
+import { state, updateState, applyStateModification } from './state.js';
 import { tableHeaders } from './table.js';
+
+function sortData() {
+  let sortedProducts = state.products.sort((a, b) => {
+    const param = state.sortKey;
+    if (state.sortOrder === 'ascending') {
+      return a[param] < b[param] ? -1 : a[param] > b[param] ? 1 : 0;
+    } else {
+      return a[param] > b[param] ? -1 : a[param] < b[param] ? 1 : 0;
+    }
+  });
+  return sortedProducts;
+};
 
 function resetButtons(event) {
   [...tableHeaders].map((header) => {
@@ -36,4 +48,4 @@ function attachSortEvents() {
     });
 }
 
-export { attachSortEvents };
+export { attachSortEvents, sortData };
