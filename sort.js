@@ -41,7 +41,6 @@ function attachSortEvents() {
           resetButtons(e);
           let sort = e.target.getAttribute("aria-sort");
           let id = e.target.getAttribute("data-id");
-          let tempData = null;
           if (sort == "descending" || sort == null) {  //if column is sorted descending or it is not sorted at all
             allSortedData = sortData(allSortedData, id, "ascending");
             e.target.setAttribute("aria-sort", "ascending");
@@ -49,9 +48,8 @@ function attachSortEvents() {
             allSortedData = sortData(allSortedData, id, "descending");
             e.target.setAttribute("aria-sort", "descending");
           }
-          const tempDataIndices = new Set(tableProducts.map(item => item.index));
-          tempData = allSortedData.filter(item => tempDataIndices.has(item.index));
-          getTable(tempData);
+          const categorySelect = document.querySelector('.tab-category-dropdown');          
+          onCategoryChange(categorySelect);
         });
     });    
 }
