@@ -7,8 +7,6 @@ const getCategories = () => {
     attachFilterEvents(categorySelect, tableProducts);
 }
 const onCategoryChange = (categorySelect) => {
-    console.log("filter function");
-    console.log(allSortedData);
         if(categorySelect.value != 0){
             let filterText = categorySelect.options[categorySelect.selectedIndex].innerText;
             let filteredData = allSortedData?.filter((product) => (product.category == filterText));
@@ -18,7 +16,6 @@ const onCategoryChange = (categorySelect) => {
         else {
             tableProducts = allSortedData;
         }
-        console.log(tableProducts);
         getTable(tableProducts);
 }
 const attachFilterEvents = (categorySelect) => {

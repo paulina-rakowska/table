@@ -1,5 +1,4 @@
 function sortData(data, param, direction = "ascending") {
-  console.log("sort function");
     tableOutput.innerHTML = '';
     const sortedData =
       direction == "ascending"
@@ -42,25 +41,18 @@ function attachSortEvents() {
           resetButtons(e);
           let sort = e.target.getAttribute("aria-sort");
           let id = e.target.getAttribute("data-id");
-          let tempData = null
-          // console.log("klik");
-          // console.log(tableProducts);
-          // console.log(allSortedData);
+          let tempData = null;
           if (sort == "descending" || sort == null) {  //if column is sorted descending or it is not sorted at all
             tempData = sortData(tableProducts, id, "ascending");
-            console.log("tempData");
-            console.log(tempData);
             allSortedData = sortData(allSortedData, id, "ascending");
-            console.log(allSortedData);
             e.target.setAttribute("aria-sort", "ascending");
           } else {    //if column is sorted ascending
             tempData = sortData(tableProducts, id, "descending");
-            console.log("tempData");
-            console.log(tempData);
-            allSortedData = sortData(allSortedData, id, "ascending");
-            console.log(allSortedData);
+            allSortedData = sortData(allSortedData, id, "descending");
             e.target.setAttribute("aria-sort", "descending");
           }
+          console.log(tableProducts);
+          console.log(allSortedData);
           getTable(tempData);
         });
     });    
