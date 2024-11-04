@@ -1,6 +1,7 @@
 const tableOutput = document.getElementById("productData");
 const tableHeaders = document.querySelectorAll(".tab-column");
 let allSortedData = null;
+let allDataCount = 0;
 
 async function fetchData() {
     let response = await fetch('products.json').catch((error) => {
@@ -21,10 +22,12 @@ function getRow(product, index) {
 };
 
 function getTable(products) {
+    console.log("in getTable");
     let productData = '';
     for(let key in products){
         productData += getRow(products[key],key);
     }
+    console.log(productData);
     tableOutput.innerHTML = productData;
 }
   
@@ -35,6 +38,7 @@ const fetchProducts = (async()=>{
             getTable(tableProducts);
             attachSortEvents(); 
             getCategories();
+            allDataCount = tableProducts.length;
         }
     } catch (err) {
         console.error('Error parsing JSON data:', err);

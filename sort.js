@@ -1,6 +1,5 @@
 function sortData(data, param, direction = "ascending") {
   console.log("sort function");
-  console.log(data);
     tableOutput.innerHTML = '';
     const sortedData =
       direction == "ascending"
@@ -22,8 +21,7 @@ function sortData(data, param, direction = "ascending") {
             }
             return 0;
           });
-    tableProducts = sortedData;
-    getTable(tableProducts);
+    return sortedData;
 };
 function resetButtons(event) {
     [...tableHeaders].map((header) => {
@@ -44,18 +42,26 @@ function attachSortEvents() {
           resetButtons(e);
           let sort = e.target.getAttribute("aria-sort");
           let id = e.target.getAttribute("data-id");
-          const categorySelect = document.querySelector('.tab-category-dropdown');
-          let tempData = categorySelect.value != 0 ? tableProducts : allSortedData;
+          let tempData = null
           // console.log("klik");
           // console.log(tableProducts);
           // console.log(allSortedData);
           if (sort == "descending" || sort == null) {  //if column is sorted descending or it is not sorted at all
-            sortData(tempData, id, "ascending");
+            tempData = sortData(tableProducts, id, "ascending");
+            console.log("tempData");
+            console.log(tempData);
+            allSortedData = sortData(allSortedData, id, "ascending");
+            console.log(allSortedData);
             e.target.setAttribute("aria-sort", "ascending");
           } else {    //if column is sorted ascending
-            sortData(tempData, id, "descending");
+            tempData = sortData(tableProducts, id, "descending");
+            console.log("tempData");
+            console.log(tempData);
+            allSortedData = sortData(allSortedData, id, "ascending");
+            console.log(allSortedData);
             e.target.setAttribute("aria-sort", "descending");
           }
+          getTable(tempData);
         });
     });    
 }

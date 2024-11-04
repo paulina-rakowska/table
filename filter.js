@@ -7,17 +7,18 @@ const getCategories = () => {
     attachFilterEvents(categorySelect, tableProducts);
 }
 const onCategoryChange = (categorySelect) => {
+    console.log("filter function");
+    console.log(allSortedData);
         if(categorySelect.value != 0){
-            console.log("selected category");
             let filterText = categorySelect.options[categorySelect.selectedIndex].innerText;
             let filteredData = allSortedData?.filter((product) => (product.category == filterText));
             tableProducts = filteredData;
             tableOutput.innerHTML = '';
         }
         else {
-            console.log("all categories");
             tableProducts = allSortedData;
         }
+        console.log(tableProducts);
         getTable(tableProducts);
 }
 const attachFilterEvents = (categorySelect) => {
