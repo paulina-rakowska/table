@@ -43,16 +43,14 @@ function attachSortEvents() {
           let id = e.target.getAttribute("data-id");
           let tempData = null;
           if (sort == "descending" || sort == null) {  //if column is sorted descending or it is not sorted at all
-            tempData = sortData(tableProducts, id, "ascending");
             allSortedData = sortData(allSortedData, id, "ascending");
             e.target.setAttribute("aria-sort", "ascending");
           } else {    //if column is sorted ascending
-            tempData = sortData(tableProducts, id, "descending");
             allSortedData = sortData(allSortedData, id, "descending");
             e.target.setAttribute("aria-sort", "descending");
           }
-          console.log(tableProducts);
-          console.log(allSortedData);
+          const tempDataIndices = new Set(tableProducts.map(item => item.index));
+          tempData = allSortedData.filter(item => tempDataIndices.has(item.index));
           getTable(tempData);
         });
     });    
