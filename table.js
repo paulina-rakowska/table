@@ -1,6 +1,7 @@
 const tableOutput = document.getElementById("productData");
 const tableHeaders = document.querySelectorAll(".tab-column");
 let allSortedData = null;
+let tableProducts = null;
 
 async function fetchData() {
     let response = await fetch('products.json').catch((error) => {
