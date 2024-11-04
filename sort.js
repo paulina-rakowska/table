@@ -1,55 +1,39 @@
-function sortData(data, param, direction = "ascending") {
-    tableOutput.innerHTML = '';
-    const sortedData =
-      direction == "ascending"
-        ? [...data].sort(function (a, b) {
-            if (a[param] < b[param]) {
-              return -1;
-            }
-            if (a[param] > b[param]) {
-              return 1;
-            }
-            return 0;
-          })
-        : [...data].sort(function (a, b) {
-            if (b[param] < a[param]) {
-              return -1;
-            }
-            if (b[param] > a[param]) {
-              return 1;
-            }
-            return 0;
-          });
-    return sortedData;
-};
+import { updateState, applyStateModification } from './state.js';
+import { tableHeaders } from './table.js';
+
 function resetButtons(event) {
-    [...tableHeaders].map((header) => {
-      if(event) {
-        if (header !== event.target) {
-          header.removeAttribute("aria-sort");
-        }
-      }
-      else {
+  [...tableHeaders].map((header) => {
+    if(event) {
+      if (header !== event.target) {
         header.removeAttribute("aria-sort");
       }
-    });
-};
-function attachSortEvents() {
-   allSortedData = tableProducts;
-    [...tableHeaders].map((header) => {
-        header.addEventListener("click", (e) => {
-          resetButtons(e);
-          let sort = e.target.getAttribute("aria-sort");
-          let id = e.target.getAttribute("data-id");
-          if (sort == "descending" || sort == null) {  //if column is sorted descending or it is not sorted at all
-            allSortedData = sortData(allSortedData, id, "ascending");
-            e.target.setAttribute("aria-sort", "ascending");
-          } else {    //if column is sorted ascending
-            allSortedData = sortData(allSortedData, id, "descending");
-            e.target.setAttribute("aria-sort", "descending");
-          }
-          const categorySelect = document.querySelector('.tab-category-dropdown');          
-          onCategoryChange(categorySelect);
-        });
-    });    
+    }
+    else {
+      header.removeAttribute("aria-sort");
+    }
+  });
 }
+
+function attachSortEvents() {
+    [...tableHeaders].map(header => {
+        header.addEventListener('click', e => {
+            resetButtons(e);
+            let sortKey = e.target.getAttribute('data-id');
+            let currentSortOrder = e.target.getAttribute('aria-sort');
+            let newSortOrder = '';
+            if(currentSortOrder === 'descending' || currentSortOrder === null) {
+              newSortOrder = 'ascending';
+              e.target.setAttribute("aria-sort", "ascending");
+            }
+            else {
+              newSortOrder = 'descending';
+              e.target.setAttribute("aria-sort", "descending");
+            }
+            updateState('sortKey', sortKey);
+            updateState('sortOrder', newSortOrder);
+            applyStateModification();
+        });
+    });
+}
+
+export { attachSortEvents };

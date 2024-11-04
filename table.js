@@ -1,43 +1,48 @@
+import { state, updateState, applyStateModification } from './state.js';
+import { attachSortEvents } from './sort.js';
+import { getCategories } from './filter.js';
+
 const tableOutput = document.getElementById("productData");
 const tableHeaders = document.querySelectorAll(".tab-column");
-let allSortedData = null;
-let tableProducts = null;
 
 async function fetchData() {
-    let response = await fetch('products.json').catch((error) => {
-        return console.log(error);
-    });
+    let response = await fetch('products.json').catch(error => console.log(error));
     const jsonData = await response.json();
-    const products = await jsonData.products;
-    return products;
+    return jsonData.products; // Ensure correct data structure
 }
-function getRow(product, index) {
+
+function getRow(product) {
     const objKeys = Object.keys(product);
     let row = `<tr>`;
-    objKeys.map((key) => {
+    objKeys.forEach(key => {
         row += `<td data-attr="${key}">${product[key]}</td>`;
     });
     row += `</tr>`;
     return row;
-};
+}
 
-function getTable(products) {
+function renderTable() {
     let productData = '';
-    for(let key in products){
-        productData += getRow(products[key],key);
-    }
+    state.displayedProducts.forEach(product => {
+        productData += getRow(product);
+    });
     tableOutput.innerHTML = productData;
 }
-  
-const fetchProducts = (async()=>{
+
+const initialize = async () => {
     try {
-        tableProducts = await fetchData();
-        if(tableProducts) {
-            getTable(tableProducts);
-            attachSortEvents(); 
-            getCategories();
-        }
-    } catch (err) {
-        console.error('Error parsing JSON data:', err);
+        const products = await fetchData();
+        updateState('products', products);
+        updateState('displayedProducts', products); //at first all data will be displayed
+        applyStateModification();
+        attachSortEvents(); // Function from `sort.js`
+        getCategories();    // Function from `filter.js`
+    } catch (error) {
+        console.error('Error initializing app:', error);
     }
-})();
+};
+
+// Export the renderTable function
+export { tableHeaders, renderTable };
+
+initialize();

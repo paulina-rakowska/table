@@ -1,23 +1,18 @@
+import { state, updateState, applyStateModification } from './state.js';
+
 const getCategories = () => {
-    let categoryColumns = document.querySelectorAll(".sortable [data-attr='category']");
-    const allCategories = [...categoryColumns].map((categoryColumn) => categoryColumn.textContent);
-    const uniqueCategories = [...new Set(allCategories)];
     const categorySelect = document.querySelector('.tab-category-dropdown');
-    Object.keys(uniqueCategories).map(key => categorySelect.add(new Option(uniqueCategories[key], parseInt(key)+1 )));
-    attachFilterEvents(categorySelect, tableProducts);
-}
-const onCategoryChange = (categorySelect) => {
-        if(categorySelect.value != 0){
-            let filterText = categorySelect.options[categorySelect.selectedIndex].innerText;
-            let filteredData = allSortedData?.filter((product) => (product.category == filterText));
-            tableProducts = filteredData;
-            tableOutput.innerHTML = '';
+    const uniqueCategories = [...new Set(state.products.map(product => product.category))];
+    uniqueCategories.forEach((category, index) => {
+        categorySelect.add(new Option(category, index + 1));
+    });
+
+    categorySelect.addEventListener('change', (e) => {
+        if(e.target.value) {
+            updateState('selectedCategory', parseInt(e.target.value));
+            applyStateModification();
         }
-        else {
-            tableProducts = allSortedData;
-        }
-        getTable(tableProducts);
+    });
 }
-const attachFilterEvents = (categorySelect) => {
-    categorySelect.addEventListener("change", (e) => onCategoryChange(categorySelect));
-}
+
+export { getCategories };
