@@ -93,3 +93,73 @@ table.sortable th span {
 	font-weight: bold;
 	color: #666666;
 }
+nav.tab-navigation {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+}
+.tab-stock-input label {
+    margin-right: 10px;
+}
+.tab-stock-input .stock-quantity {
+    padding: 12px 15px;
+    color: #666666;
+}
+.tab-category-dropdown,
+.tab-stock-input {
+	font-size: 13px;
+}
+.tab-stock-input {
+    font-size: 13px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+	position: relative;
+}
+.tab-stock-input .stock-quantity{
+	box-sizing: border-box;
+    display: block;
+	max-width: 100px;
+}
+.tab-stock-input .stock-quantity::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+}
+.tab-stock-input::before {
+    position: absolute;
+    top: 4px;
+    right: 10px;
+    color: #d4d4d4;
+    font-size: 15px;
+    content: "▲";
+    pointer-events: none;
+    cursor: pointer;
+}
+.tab-stock-input::after {
+    position: absolute;
+    bottom: 4px;
+    right: 10px;
+    color: #d4d4d4;
+    font-size: 15px;
+    content: "▼";
+    pointer-events: none;
+    cursor: pointer;
+}
+.tab-stock-input .stock-quantity:focus {
+	outline: none;
+ }
+ .tab-stock-input .stock-quantity::-webkit-inner-spin-button {
+	position: absolute;
+	top: 0; bottom: 0;
+	right: 0;
+	margin: auto;
+	transform: scale(5);
+	transform-origin: right center;
+	opacity: 0;
+	cursor: pointer;
+}
+.tab-stock-input .stock-quantity::-webkit-contacts-auto-fill-button {
+	opacity: 0;
+}

@@ -7,10 +7,14 @@
 	<title>Table</title>
 </head>
 <body>
-   <nav>
+   <nav class="tab-navigation">
    <select class="tab-category-dropdown">  
       <option value="0">Choose category</option>  
    </select>
+   <div class="tab-stock-input">
+   <label for="stock">Stock quantity ></label>
+   <input type="number" class="stock-quantity" min="0" value="0"/>
+   </div>
    </nav>
    <table class="sortable">
       <thead>
