@@ -50,7 +50,30 @@ const addPriceRangeSlider = () => {
             console.log(maxVal);
           }
         });
-    });      
+    });
+    priceInput.forEach((input) => {
+        input.addEventListener("input", (e) => {
+          let minPrice = parseInt(priceInput[0].value),
+            maxPrice = parseInt(priceInput[1].value);
+      
+          if (maxPrice - minPrice >= priceGap && maxPrice <= rangeInput[1].max) {
+            if (e.target.className.includes("price-input-min")) {
+              rangeInput[0].value = minPrice;
+              range.style.left = (minPrice / rangeInput[0].max) * 100 + "%";
+            } else {
+              rangeInput[1].value = maxPrice;
+              range.style.right = 100 - (maxPrice / rangeInput[1].max) * 100 + "%";
+            }
+          }
+          else {
+            console.log('incorrect value in input- need to be corrected');
+            console.log(minPrice);
+            console.log(maxPrice);
+            console.log(priceGap);
+            console.log(rangeInput[1].max);
+          }
+        });
+    });    
 }
 const addStockQuantityFilter = () => {
     let stockQuantityInput = document.querySelector('.stock-quantity');
