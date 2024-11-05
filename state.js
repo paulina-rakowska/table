@@ -8,7 +8,9 @@ const state = {
   selectedCategory: 0,   // Currently selected category for filtering
   sortOrder: 'ascending',// Current sort order
   sortKey: 'index',      // Current sorting key
-  stockQuantity: 0
+  stockQuantity: 0,
+  priceMin: 0.0,
+  priceMax: 1000.0
 };
 
 // Function to update state and re-render UI

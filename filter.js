@@ -1,5 +1,51 @@
 import { state, updateState, applyStateModification } from './state.js';
 
+const rangeInput = document.querySelectorAll(".price-ranges .range"),
+priceInput = document.querySelectorAll(".price-inputs .input-number"),
+range = document.querySelector(".price-slider .price-progress");
+let priceGap = 100;
+
+const debounce = (func, timeout = 500) => {
+    let timer;
+    return (...args) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { func.apply(this, args); }, timeout);
+    };
+}
+const handleInputNumber = (e) => {
+  let minPrice = parseInt(priceInput[0].value),
+    maxPrice = parseInt(priceInput[1].value);
+
+  if (maxPrice - minPrice >= priceGap && maxPrice <= rangeInput[1].max) {
+    if (e.target.className.includes("price-input-min")) {
+      rangeInput[0].value = minPrice;
+      range.style.left = (minPrice / rangeInput[0].max) * 100 + "%";
+    } else {
+      rangeInput[1].value = maxPrice;
+      range.style.right = 100 - (maxPrice / rangeInput[1].max) * 100 + "%";
+    }
+  }
+  else {       //incorrect value of input number price min or max
+    if(e.target === priceInput[0]) {
+        console.log("wrong minprice");
+        priceInput[0].value = maxPrice - priceGap;  //wrong minprice, correct it
+        minPrice = priceInput[0].value;
+        rangeInput[0].value = minPrice;
+        range.style.left = (minPrice / rangeInput[0].max) * 100 + "%";
+    }
+    if(e.target === priceInput[1]) {
+        console.log("wrong maxprice");
+        priceInput[1].value = minPrice + priceGap;  //wrong maxprice, correct it
+        maxPrice = priceInput[1].value;
+        rangeInput[1].value = maxPrice;
+        range.style.right = 100 - (priceInput[1].value / rangeInput[1].max) * 100 + "%";
+    }
+  }
+  updateState('priceMin', minPrice);
+  updateState('priceMax', maxPrice);
+  applyStateModification();
+}
+
 const filterData = (sortedProducts) => {
     const categorySelect = document.querySelector('.tab-category-dropdown');
     let filterText = categorySelect.options[state.selectedCategory].innerText;
@@ -10,8 +56,10 @@ const filterData = (sortedProducts) => {
     // Check stock condition
     const stockMatches = product.stock > state.stockQuantity;
 
-    // Only return products that meet both conditions
-    return categoryMatches && stockMatches;
+    const priceRangeMatches = product.price > state.priceMin && product.price < state.priceMax;
+
+    // Only return products that meet all conditions
+    return categoryMatches && stockMatches && priceRangeMatches;
     });
 
     return filteredProducts;
@@ -24,11 +72,8 @@ const addCategoryDropdown = (categorySelect) => {
         }
     });
 }
+const debouncedInputHandler = debounce(handleInputNumber, 300);
 const addPriceRangeSlider = () => {
-    const rangeInput = document.querySelectorAll(".price-ranges .range"),
-        priceInput = document.querySelectorAll(".price-inputs .input-number"),
-        range = document.querySelector(".price-slider .price-progress");
-    let priceGap = 100;
     rangeInput.forEach((input) => {
         input.addEventListener("input", (e) => {
           let minVal = parseInt(rangeInput[0].value),
@@ -44,48 +89,14 @@ const addPriceRangeSlider = () => {
             priceInput[1].value = maxVal;
             range.style.left = (minVal / rangeInput[0].max) * priceGap  + "%";
             range.style.right = 100 - (maxVal / rangeInput[1].max) * priceGap  + "%";
-            console.log("minVal");
-            console.log(minVal);
-            console.log("maxVal");
-            console.log(maxVal);
           }
+          updateState('priceMin', minVal);
+          updateState('priceMax', maxVal);
+          applyStateModification();
         });
     });
     priceInput.forEach((input) => {
-        input.addEventListener("input", (e) => {
-            console.log('input fired');
-          let minPrice = parseInt(priceInput[0].value),
-            maxPrice = parseInt(priceInput[1].value);
-      
-          if (maxPrice - minPrice >= priceGap && maxPrice <= rangeInput[1].max) {
-            if (e.target.className.includes("price-input-min")) {
-              rangeInput[0].value = minPrice;
-              range.style.left = (minPrice / rangeInput[0].max) * 100 + "%";
-            } else {
-              rangeInput[1].value = maxPrice;
-              range.style.right = 100 - (maxPrice / rangeInput[1].max) * 100 + "%";
-            }
-          }
-          else {       //incorrect value of input number price min or max
-            console.log(e.target);
-            if(e.target === priceInput[0]) {
-                priceInput[0].value = maxPrice - priceGap;  //wrong minprice, correct it
-                minPrice = priceInput[0].value;
-                rangeInput[0].value = minPrice;
-                range.style.left = (minPrice / rangeInput[0].max) * 100 + "%";
-            }
-            if(e.target === priceInput[1]) {
-                priceInput[1].value = minPrice + priceGap;  //wrong maxprice, correct it
-                maxPrice = priceInput[1].value;
-                rangeInput[1].value = maxPrice;
-                range.style.right = 100 - (priceInput[1].value / rangeInput[1].max) * 100 + "%";
-            }
-            console.log(minPrice);
-            console.log(maxPrice);
-            console.log(priceGap);
-            console.log(rangeInput[1].max);
-          }
-        });
+        input.addEventListener("input", debouncedInputHandler);
     });    
 }
 const addStockQuantityFilter = () => {
