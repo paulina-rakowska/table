@@ -3,8 +3,6 @@ import { state, updateState, applyStateModification } from './state.js';
 const filterData = (sortedProducts) => {
     const categorySelect = document.querySelector('.tab-category-dropdown');
     let filterText = categorySelect.options[state.selectedCategory].innerText;
-    console.log(state.stockQuantity);
-    console.log(sortedProducts);
     let filteredProducts = sortedProducts.filter(product => {
           // Check category condition only if a category is selected
     const categoryMatches = state.selectedCategory === 0 || product.category === filterText;
@@ -26,6 +24,34 @@ const addCategoryDropdown = (categorySelect) => {
         }
     });
 }
+const addPriceRangeSlider = () => {
+    const rangeInput = document.querySelectorAll(".price-ranges .range"),
+        priceInput = document.querySelectorAll(".price-inputs .input-number"),
+        range = document.querySelector(".price-slider .price-progress");
+    let priceGap = 100;
+    rangeInput.forEach((input) => {
+        input.addEventListener("input", (e) => {
+          let minVal = parseInt(rangeInput[0].value),
+            maxVal = parseInt(rangeInput[1].value);
+          if (maxVal - minVal < priceGap) {      //check if dragging bullet should be disabled
+            if (e.target.className.includes("range-min")) {
+              rangeInput[0].value = maxVal - priceGap;   //stop left bullet as it is too close to right bullet, 100 gap allowed
+            } else {
+              rangeInput[1].value = minVal + priceGap;   //stop right bulllet as it is too close to left bullet, 100 gap allowed
+            }
+          } else {                             //no need to disable dragging bullet, continue
+            priceInput[0].value = minVal;
+            priceInput[1].value = maxVal;
+            range.style.left = (minVal / rangeInput[0].max) * priceGap  + "%";
+            range.style.right = 100 - (maxVal / rangeInput[1].max) * priceGap  + "%";
+            console.log("minVal");
+            console.log(minVal);
+            console.log("maxVal");
+            console.log(maxVal);
+          }
+        });
+    });      
+}
 const addStockQuantityFilter = () => {
     let stockQuantityInput = document.querySelector('.stock-quantity');
     stockQuantityInput.addEventListener('change', (e) => {
@@ -42,6 +68,7 @@ const setFiltering = () => {
         categorySelect.add(new Option(category, index + 1));
     });
     addCategoryDropdown(categorySelect);
+    addPriceRangeSlider();
     addStockQuantityFilter();
 }
 
