@@ -53,6 +53,7 @@ const addPriceRangeSlider = () => {
     });
     priceInput.forEach((input) => {
         input.addEventListener("input", (e) => {
+            console.log('input fired');
           let minPrice = parseInt(priceInput[0].value),
             maxPrice = parseInt(priceInput[1].value);
       
@@ -65,8 +66,20 @@ const addPriceRangeSlider = () => {
               range.style.right = 100 - (maxPrice / rangeInput[1].max) * 100 + "%";
             }
           }
-          else {
-            console.log('incorrect value in input- need to be corrected');
+          else {       //incorrect value of input number price min or max
+            console.log(e.target);
+            if(e.target === priceInput[0]) {
+                priceInput[0].value = maxPrice - priceGap;  //wrong minprice, correct it
+                minPrice = priceInput[0].value;
+                rangeInput[0].value = minPrice;
+                range.style.left = (minPrice / rangeInput[0].max) * 100 + "%";
+            }
+            if(e.target === priceInput[1]) {
+                priceInput[1].value = minPrice + priceGap;  //wrong maxprice, correct it
+                maxPrice = priceInput[1].value;
+                rangeInput[1].value = maxPrice;
+                range.style.right = 100 - (priceInput[1].value / rangeInput[1].max) * 100 + "%";
+            }
             console.log(minPrice);
             console.log(maxPrice);
             console.log(priceGap);
