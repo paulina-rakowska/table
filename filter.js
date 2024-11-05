@@ -80,15 +80,19 @@ const addPriceRangeSlider = () => {
             maxVal = parseInt(rangeInput[1].value);
           if (maxVal - minVal < priceGap) {      //check if dragging bullet should be disabled
             if (e.target.className.includes("range-min")) {
-              rangeInput[0].value = maxVal - priceGap;   //stop left bullet as it is too close to right bullet, 100 gap allowed
+              minVal = parseInt(maxVal - priceGap),
+              rangeInput[0].value = priceInput[0].value = minVal;   //stop left bullet as it is too close to right bullet, 100 gap allowed
+              range.style.left = (minVal / rangeInput[0].max) * priceGap  + "%";
             } else {
-              rangeInput[1].value = minVal + priceGap;   //stop right bulllet as it is too close to left bullet, 100 gap allowed
+              maxVal = parseInt(minVal + priceGap);
+              rangeInput[1].value = priceInput[1].value = maxVal;   //stop right bulllet as it is too close to left bullet, 100 gap allowed
+              range.style.right = 100 - (maxVal / rangeInput[1].max) * priceGap  + "%";
             }
           } else {                             //no need to disable dragging bullet, continue
             priceInput[0].value = minVal;
             priceInput[1].value = maxVal;
-            range.style.left = (minVal / rangeInput[0].max) * priceGap  + "%";
-            range.style.right = 100 - (maxVal / rangeInput[1].max) * priceGap  + "%";
+            range.style.left = (minVal / rangeInput[0].max) * 100  + "%";
+            range.style.right = 100 - (maxVal / rangeInput[1].max) * 100  + "%";
           }
           updateState('priceMin', minVal);
           updateState('priceMax', maxVal);
