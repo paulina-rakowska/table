@@ -92,6 +92,8 @@ table.sortable th span {
 	padding: 12px 15px;
 	font-weight: bold;
 	color: #666666;
+	background-color: white;
+  	border: 1px solid;
 }
 nav.tab-navigation {
     display: flex;
@@ -125,6 +127,7 @@ nav.tab-navigation {
 	max-width: 100px;
 	border: 1px solid;
 	-webkit-appearance: none;
+	-moz-appearance: textfield;
 }
 .tab-stock-input::before {
     position: absolute;
@@ -154,7 +157,7 @@ nav.tab-navigation {
 	top: 0; bottom: 0;
 	right: 0;
 	margin: auto;
-	transform: scale(5);
+	transform: scale(2);
 	transform-origin: right center;
 	opacity: 0;
 	cursor: pointer;

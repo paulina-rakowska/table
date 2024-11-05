@@ -11,9 +11,29 @@
    <select class="tab-category-dropdown">  
       <option value="0">Choose category</option>  
    </select>
+   <div class="tab-price-slider">
+      <p>Price Range</p>
+      <div class="price-inputs">
+         <div class="price-input">
+            <label for="price-input-min">Min</label>
+            <input type="number" class="price-input-min" >
+         </div>
+         <div class="price-input">
+            <label for="price-input-max">Max</label>
+            <input type="number" class="price-input-max" >
+         </div>
+         <div class="price-slider">
+            <div class="price-progress"></div>
+         </div>
+      </div>
+      <div class="price-ranges">
+         <input type="range" class="range-min" min="0" max="100" value="10" step="5">
+         <input type="range" class="range-max" min="0" max="100" value="90" step="5">
+      </div>
+   </div>
    <div class="tab-stock-input">
-   <label for="stock">Stock quantity ></label>
-   <input type="number" class="stock-quantity" min="0" value="0"/>
+      <label for="stock-quantity">Stock quantity ></label>
+      <input type="number" class="stock-quantity" min="0" value="0"/>
    </div>
    </nav>
    <table class="sortable">
