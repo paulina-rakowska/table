@@ -123,8 +123,7 @@ nav.tab-navigation {
 	box-sizing: border-box;
     display: block;
 	max-width: 100px;
-}
-.tab-stock-input .stock-quantity::-webkit-inner-spin-button {
+	border: 1px solid;
 	-webkit-appearance: none;
 }
 .tab-stock-input::before {
