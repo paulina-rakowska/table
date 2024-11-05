@@ -56,7 +56,7 @@ const filterData = (sortedProducts) => {
     // Check stock condition
     const stockMatches = product.stock > state.stockQuantity;
 
-    const priceRangeMatches = product.price > state.priceMin && product.price < state.priceMax;
+    const priceRangeMatches = (product.price > state.priceMin && product.price < state.priceMax) || (product.price == state.priceMin || product.price == state.priceMax);
 
     // Only return products that meet all conditions
     return categoryMatches && stockMatches && priceRangeMatches;
@@ -72,7 +72,7 @@ const addCategoryDropdown = (categorySelect) => {
         }
     });
 }
-const debouncedInputHandler = debounce(handleInputNumber, 300);
+const debouncedInputNumberHandler = debounce(handleInputNumber, 500);
 const addPriceRangeSlider = () => {
     rangeInput.forEach((input) => {
         input.addEventListener("input", (e) => {
@@ -96,7 +96,7 @@ const addPriceRangeSlider = () => {
         });
     });
     priceInput.forEach((input) => {
-        input.addEventListener("input", debouncedInputHandler);
+        input.addEventListener("input", debouncedInputNumberHandler);
     });    
 }
 const addStockQuantityFilter = () => {

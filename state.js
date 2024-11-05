@@ -9,8 +9,8 @@ const state = {
   sortOrder: 'ascending',// Current sort order
   sortKey: 'index',      // Current sorting key
   stockQuantity: 0,
-  priceMin: 0.0,
-  priceMax: 1000.0
+  priceMin: 0.00,
+  priceMax: 1000.00
 };
 
 // Function to update state and re-render UI
