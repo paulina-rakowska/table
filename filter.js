@@ -2,7 +2,9 @@ import { state, updateState, applyStateModification } from './state.js';
 
 const rangeInput = document.querySelectorAll(".price-ranges .range"),
 priceInput = document.querySelectorAll(".price-inputs .input-number"),
-range = document.querySelector(".price-slider .price-progress");
+range = document.querySelector(".price-slider .price-progress"),
+tabButtons = document.querySelectorAll('.tab-buttons .tab-button'),
+tabPanels = document.querySelectorAll('.tab-panel');
 let priceGap = 100.00;
 
 const debounce = (func, timeout = 500) => {
@@ -71,7 +73,7 @@ const addCategoryDropdown = (categorySelect) => {
     });
 }
 const debouncedInputNumberHandler = debounce(handleInputNumber, 500);
-const addPriceRangeSlider = () => {
+const addPriceRangeSelection = () => {
     rangeInput.forEach((input) => {
         input.addEventListener("input", (e) => {
           let minVal = Number(rangeInput[0].value),
@@ -99,7 +101,17 @@ const addPriceRangeSlider = () => {
     });
     priceInput.forEach((input) => {
         input.addEventListener("input", debouncedInputNumberHandler);
-    });    
+    });
+    if (tabButtons) {
+        tabButtons.forEach((tabBtn, index) => {
+          tabBtn.addEventListener('click', () => {
+            tabButtons.forEach((btn) => btn.classList.remove('active'));
+            tabPanels.forEach((panel) => panel.classList.remove('active'));
+            tabBtn.classList.add('active');
+            tabPanels[index].classList.add('active');
+          });
+        });
+    }
 }
 const addStockQuantityFilter = () => {
     let stockQuantityInput = document.querySelector('.stock-quantity');
@@ -117,7 +129,7 @@ const setFiltering = () => {
         categorySelect.add(new Option(category, index + 1));
     });
     addCategoryDropdown(categorySelect);
-    addPriceRangeSlider();
+    addPriceRangeSelection();
     addStockQuantityFilter();
 }
 

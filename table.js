@@ -20,6 +20,13 @@ function getRow(product) {
     row += `</tr>`;
     return row;
 }
+function findMaxPrice(products) {
+    const maxPrice = products.reduce((max, product) => product.price > max ? product.price : max, 0);   
+    return Math.round(maxPrice);
+}
+function updatePriceMax() {
+
+}
 
 function renderTable() {
     let productData = '';
@@ -34,6 +41,9 @@ const initialize = async () => {
         const products = await fetchData();
         updateState('products', products);
         updateState('displayedProducts', products); //at first all data will be displayed
+        const priceMax = findMaxPrice(products);
+        updateState('priceMax', priceMax);
+        updatePriceMax();
         applyStateModification();
         attachSortEvents(); // Function from `sort.js`
         setFiltering();    // Function from `filter.js`

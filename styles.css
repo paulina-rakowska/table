@@ -176,11 +176,29 @@ nav.tab-navigation .input-number::-webkit-inner-spin-button {
     flex-direction: row;
     gap: 15px;
 }
-p.price-header, .price-inputs {
+.tab-button, .price-inputs {
     margin-bottom: 15px;
 }
-p.price-header {
+.tab-button {
     font-weight: bold;
+    background: none;
+    color: #555;
+    border: 0 none;
+    margin-right: 20px;
+    font-size: 13px;
+	cursor: pointer;
+}
+.tab-button.active {
+	border-bottom: 1px solid #555;
+	padding-bottom: 5px;
+}
+.tab-panel {
+    display: none;
+	min-width: 490px;
+    min-height: 61px;
+}
+.tab-panel.active {
+    display: block;
 }
 .input-label {
 	margin-right: 10px

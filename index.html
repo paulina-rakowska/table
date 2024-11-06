@@ -11,24 +11,36 @@
    <select class="tab-category-dropdown">  
       <option value="0">Choose category</option>  
    </select>
-   <div class="tab-price-slider">
-      <p class="price-header">Price Range</p>
-      <div class="price-inputs">
-         <div class="price-input">
-            <label class="input-label" for="price-input-min">Min</label>
-            <input type="number" class="input-number price-input-min" value="0">
+   <div class="tabs">
+      <div class="tab-buttons">
+         <button class="tab-button active tab-button-slider">
+            Price Range 1
+         </button>
+         <button class="tab-button tab-button-checkboxes">
+            Price Range 2
+         </button>
+      </div>
+      <div class="tab-panel tab-panel-slider active">
+         <div class="price-inputs">
+            <div class="price-input">
+               <label class="input-label" for="price-input-min">Min</label>
+               <input type="number" class="input-number price-input-min" value="0">
+            </div>
+            <div class="price-input">
+               <label class="input-label" for="price-input-max">Max</label>
+               <input type="number" class="input-number price-input-max" value="1000">
+            </div>
          </div>
-         <div class="price-input">
-            <label class="input-label" for="price-input-max">Max</label>
-            <input type="number" class="input-number price-input-max" value="1000">
+         <div class="price-slider">
+            <div class="price-progress"></div>
+         </div>
+         <div class="price-ranges">
+            <input type="range" class="range range-min" min="0" max="1000" value="0" step="10">
+            <input type="range" class="range range-max" min="0" max="1000" value="1000" step="10">
          </div>
       </div>
-      <div class="price-slider">
-         <div class="price-progress"></div>
-      </div>
-      <div class="price-ranges">
-         <input type="range" class="range range-min" min="0" max="1000" value="0" step="10">
-         <input type="range" class="range range-max" min="0" max="1000" value="1000" step="10">
+      <div class="tab-panel tab-panel-checkoboxes">
+         Checkboxes
       </div>
    </div>
    <div class="tab-stock-input">
