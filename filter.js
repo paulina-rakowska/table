@@ -3,7 +3,7 @@ import { state, updateState, applyStateModification } from './state.js';
 const rangeInput = document.querySelectorAll(".price-ranges .range"),
 priceInput = document.querySelectorAll(".price-inputs .input-number"),
 range = document.querySelector(".price-slider .price-progress");
-let priceGap = 100;
+let priceGap = 100.00;
 
 const debounce = (func, timeout = 500) => {
     let timer;
@@ -13,10 +13,10 @@ const debounce = (func, timeout = 500) => {
     };
 }
 const handleInputNumber = (e) => {
-  let minPrice = parseInt(priceInput[0].value),
-    maxPrice = parseInt(priceInput[1].value);
-
-  if (maxPrice - minPrice >= priceGap && maxPrice <= rangeInput[1].max) {
+  let minPrice = Number(priceInput[0].value),
+    maxPrice = Number(priceInput[1].value);
+    console.log(maxPrice <= rangeInput[1].max);
+  if (maxPrice - minPrice >= priceGap && maxPrice <= rangeInput[1].max && minPrice >= rangeInput[0].min) {
     if (e.target.className.includes("price-input-min")) {
       rangeInput[0].value = minPrice;
       range.style.left = (minPrice / rangeInput[0].max) * 100 + "%";
@@ -27,17 +27,15 @@ const handleInputNumber = (e) => {
   }
   else {       //incorrect value of input number price min or max
     if(e.target === priceInput[0]) {
-        console.log("wrong minprice");
-        priceInput[0].value = maxPrice - priceGap;  //wrong minprice, correct it
-        minPrice = priceInput[0].value;
-        rangeInput[0].value = minPrice;
+        console.log("wrong min price");
+        minPrice = (minPrice < rangeInput[0].min) ? rangeInput[0].min : maxPrice - priceGap;
+        priceInput[0].value = rangeInput[0].value = minPrice;  //wrong minprice, correct it
         range.style.left = (minPrice / rangeInput[0].max) * 100 + "%";
     }
     if(e.target === priceInput[1]) {
-        console.log("wrong maxprice");
-        priceInput[1].value = minPrice + priceGap;  //wrong maxprice, correct it
-        maxPrice = priceInput[1].value;
-        rangeInput[1].value = maxPrice;
+        console.log("wrong max price");
+        maxPrice = (maxPrice > rangeInput[1].max ) ? rangeInput[1].max : minPrice + priceGap;
+        priceInput[1].value = rangeInput[1].value = maxPrice;  //wrong maxprice, correct it
         range.style.right = 100 - (priceInput[1].value / rangeInput[1].max) * 100 + "%";
     }
   }
@@ -76,15 +74,15 @@ const debouncedInputNumberHandler = debounce(handleInputNumber, 500);
 const addPriceRangeSlider = () => {
     rangeInput.forEach((input) => {
         input.addEventListener("input", (e) => {
-          let minVal = parseInt(rangeInput[0].value),
-            maxVal = parseInt(rangeInput[1].value);
+          let minVal = Number(rangeInput[0].value),
+            maxVal = Number(rangeInput[1].value);
           if (maxVal - minVal < priceGap) {      //check if dragging bullet should be disabled
             if (e.target.className.includes("range-min")) {
-              minVal = parseInt(maxVal - priceGap),
+              minVal = Number(maxVal - priceGap),
               rangeInput[0].value = priceInput[0].value = minVal;   //stop left bullet as it is too close to right bullet, 100 gap allowed
               range.style.left = (minVal / rangeInput[0].max) * priceGap  + "%";
             } else {
-              maxVal = parseInt(minVal + priceGap);
+              maxVal = Number(minVal + priceGap);
               rangeInput[1].value = priceInput[1].value = maxVal;   //stop right bulllet as it is too close to left bullet, 100 gap allowed
               range.style.right = 100 - (maxVal / rangeInput[1].max) * priceGap  + "%";
             }
