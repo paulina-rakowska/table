@@ -1,6 +1,6 @@
 import { state, updateState, applyStateModification } from './state.js';
 import { attachSortEvents } from './sort.js';
-import { setFiltering } from './filter.js';
+import { setFiltering, updateSlider } from './filter.js';
 
 const tableOutput = document.getElementById("productData");
 const tableHeaders = document.querySelectorAll(".tab-column");
@@ -20,28 +20,22 @@ function findMaxPrice(products) {
     const maxPrice = products.reduce((max, product) => product.price > max ? product.price : max, 0);   
     return Math.ceil(maxPrice);
 }
-function updatePrices() {
+function updatePrices(minPrice, maxPrice) {
     const priceInputMin = document.querySelector(".price-input-min");
     const priceInputMax = document.querySelector(".price-input-max");
     const rangeInputMin = document.querySelector(".price-ranges .range-min");
     const rangeInputMax = document.querySelector(".price-ranges .range-max");
     if(priceInputMin && priceInputMax && rangeInputMin && rangeInputMax){
-        console.log(state.priceMin);
-        console.log(state.priceMax);
         rangeInputMin.setAttribute("step", "1");
         rangeInputMax.setAttribute("step", "1");
-        priceInputMin.value = state.priceMin;
-        priceInputMax.value = state.priceMax;
-        rangeInputMin.value = state.priceMin;
-        rangeInputMax.value = state.priceMax;
-        rangeInputMin.setAttribute("min", state.priceMin);
-        rangeInputMax.setAttribute("min", state.priceMin);
-        rangeInputMin.setAttribute("max", state.priceMax);
-        rangeInputMax.setAttribute("max", state.priceMax);
-        console.log(priceInputMin.value);
-        console.log(priceInputMax.value);
-        console.log(rangeInputMin.value);
-        console.log(rangeInputMax.value);
+        priceInputMin.value = minPrice;
+        priceInputMax.value = maxPrice;
+        rangeInputMin.value = minPrice;
+        rangeInputMax.value = maxPrice;
+        rangeInputMin.setAttribute("min", minPrice);
+        rangeInputMax.setAttribute("min", minPrice);
+        rangeInputMin.setAttribute("max", maxPrice);
+        rangeInputMax.setAttribute("max", maxPrice);
     }
 }
 function attachTableEvents(){
@@ -52,6 +46,22 @@ function attachTableEvents(){
             tabPanels.forEach((panel) => panel.classList.remove('active'));
             tabBtn.classList.add('active');
             tabPanels[index].classList.add('active');
+            if(tabPanels[index].classList.contains('tab-panel-slider')){
+                const checkboxInputs = document.querySelectorAll('.tab-panel-checkboxes .checkbox-input');
+                for (let i = 0; i < checkboxInputs.length; i++) {
+                    checkboxInputs[i].checked = false;
+                }
+                updateState('priceRanges', [`${state.initialPriceMin}-${state.initialPriceMax}`]);
+                applyStateModification();
+            }
+            else {
+                updatePrices(state.initialPriceMin, state.initialPriceMax);
+                updateState('priceMin', state.initialPriceMin);
+                updateState('priceMax', state.initialPriceMax);
+                updateState('priceRanges', [`${state.initialPriceMin}-${state.initialPriceMax}`]);
+                updateSlider(state.initialPriceMin, state.initialPriceMax);
+                applyStateModification();
+            }
           });
         });
     }
@@ -78,13 +88,14 @@ const initialize = async () => {
         const products = await fetchData();
         const priceMax = findMaxPrice(products);
         const priceMin = findMinPrice(products, priceMax);
-        console.log(priceMin, priceMax);
 
         updateState('products', products);
         updateState('displayedProducts', products); //at first all data will be displayed
         updateState('priceMax', priceMax);
         updateState('priceMin', priceMin);
-        updatePrices();
+        updateState('initialPriceMax', priceMax);
+        updateState('initialPriceMin', priceMin);
+        updatePrices(state.priceMin, state.priceMax);
         applyStateModification();
         attachTableEvents();
         attachSortEvents(); // Function from `sort.js`

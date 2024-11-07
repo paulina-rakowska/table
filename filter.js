@@ -89,6 +89,10 @@ function createCheckboxes(rangeValues) {
         });
     });
 }
+function updateSlider(minPrice, maxPrice) {          //update progressbar taking input type number values
+    range.style.left = (minPrice / Number(rangeInput[0].max)) * 100 + "%";
+    range.style.right = 100 - (maxPrice / Number(rangeInput[1].max)) * 100 + "%";
+}
 const filterData = (sortedProducts) => {
     const categorySelect = document.querySelector('.tab-category-dropdown');
     let filterText = categorySelect.options[state.selectedCategory].innerText;
@@ -197,4 +201,4 @@ const setFiltering = () => {
     addStockQuantityFilter();
 }
 
-export { setFiltering, filterData };
+export { updateSlider, setFiltering, filterData };

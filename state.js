@@ -9,6 +9,8 @@ const state = {
   sortOrder: 'ascending',// Current sort order
   sortKey: 'index',      // Current sorting key
   stockQuantity: 0,
+  initialPriceMin: 0.00,
+  initialPriceMax: 10000.00,
   priceMin: 0.00,
   priceMax: 10000.00,
   priceRanges: ['0.00-1000.00']
