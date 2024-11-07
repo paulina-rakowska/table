@@ -3,7 +3,7 @@ import { state, updateState, applyStateModification } from './state.js';
 const rangeInput = document.querySelectorAll(".price-ranges .range"),
 priceInput = document.querySelectorAll(".price-inputs .input-number"),
 range = document.querySelector(".price-slider .price-progress");
-let priceGap = 100.00;
+let priceGap = 0.00;
 
 const debounce = (func, timeout = 500) => {
     let timer;
