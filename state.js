@@ -10,7 +10,8 @@ const state = {
   sortKey: 'index',      // Current sorting key
   stockQuantity: 0,
   priceMin: 0.00,
-  priceMax: 1000.00
+  priceMax: 10000.00,
+  priceRanges: ['0.00-1000.00']
 };
 
 // Function to update state and re-render UI
@@ -24,7 +25,7 @@ const setDisplayedProducts = () => {
   // Sort products
   let sortedProducts = sortData();
 
-  // Filter by category
+  // Filter by category, price or stock
   let filteredProducts = filterData(sortedProducts);
   state.displayedProducts = filteredProducts;
 };

@@ -254,3 +254,17 @@ nav.tab-navigation .input-number::-webkit-inner-spin-button {
 	-moz-appearance: none;
 	box-shadow: 0 0 6px rgba(0, 0, 0, 0.05);
 }
+.checkbox-item { 
+	margin-bottom: 10px
+}
+.checkbox-input {
+	margin-right: 10px;
+}
+.tab-panel-checkboxes-content {
+    display: flex;
+    flex-wrap: wrap;
+}
+.checkbox-item {
+    margin-bottom: 10px;
+    flex: 0 0 50%;
+}

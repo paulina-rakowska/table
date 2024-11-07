@@ -2,9 +2,7 @@ import { state, updateState, applyStateModification } from './state.js';
 
 const rangeInput = document.querySelectorAll(".price-ranges .range"),
 priceInput = document.querySelectorAll(".price-inputs .input-number"),
-range = document.querySelector(".price-slider .price-progress"),
-tabButtons = document.querySelectorAll('.tab-buttons .tab-button'),
-tabPanels = document.querySelectorAll('.tab-panel');
+range = document.querySelector(".price-slider .price-progress");
 let priceGap = 100.00;
 
 const debounce = (func, timeout = 500) => {
@@ -45,10 +43,56 @@ const handleInputNumber = (e) => {
   updateState('priceMax', maxPrice);
   applyStateModification();
 }
+function generatePriceRanges(priceMin, priceMax, numRanges = 4) {
+    const step = (priceMax - priceMin) / numRanges;
+    const rangeValues = [];
 
+    for (let i = 1; i < numRanges; i++) {
+        rangeValues.push(Math.round(priceMin + i * step));
+    }
+
+    return rangeValues;
+}
+function createCheckboxes(rangeValues) {
+    let checkboxesHtml = '';
+    const checkboxesPanel = document.querySelector('.tab-panel-checkboxes .tab-panel-checkboxes-content');
+    for(const [index, rangeValue] of rangeValues.entries()){
+        let checkboxLabel = '',
+        checkboxValue;
+        if(index === 0) {
+            checkboxLabel = `Below ${rangeValue}$`;   //first item
+            checkboxValue = `<${rangeValue}`;
+        }
+        else {
+            checkboxLabel = `${rangeValues[index-1]}$ - ${rangeValues[index]}$`; 
+            checkboxValue = `${rangeValues[index-1]}-${rangeValues[index]}`;
+        }
+        
+        checkboxesHtml += `<div class="checkbox-item">
+                            <input type="checkbox" class="checkbox-input" value="${checkboxValue}" name="range${index}"/>
+                            <label>${checkboxLabel}</label>
+                            </div>`;
+    }
+    let lastIndex = rangeValues.length > 0 ? rangeValues.length-1 : 0;
+    if(lastIndex > 0) checkboxesHtml += `<div class="checkbox-item">
+                            <input type="checkbox" class="checkbox-input" value=">${rangeValues[lastIndex]}" name="range${lastIndex}"/>
+                            <label>Above ${rangeValues[lastIndex]}$</label>
+                            </div>`;  //last item
+    checkboxesPanel.insertAdjacentHTML('afterbegin', checkboxesHtml);
+    const checkboxInput = document.querySelectorAll('.tab-panel-checkboxes .checkbox-input');
+    checkboxInput.forEach((checkbox) => {
+        checkbox.addEventListener('change', function(e) {
+            let checkboxesChecked = document.querySelectorAll('.tab-panel-checkboxes .checkbox-input:checked');
+            let checked = [...checkboxesChecked].map(c => c.value);
+            updateState('priceRanges', checked);
+            applyStateModification();
+        });
+    });
+}
 const filterData = (sortedProducts) => {
     const categorySelect = document.querySelector('.tab-category-dropdown');
     let filterText = categorySelect.options[state.selectedCategory].innerText;
+    let tabSlider = document.querySelector('.tab-button-slider');
     let filteredProducts = sortedProducts.filter(product => {
           // Check category condition only if a category is selected
     const categoryMatches = state.selectedCategory === 0 || product.category === filterText;
@@ -56,10 +100,39 @@ const filterData = (sortedProducts) => {
     // Check stock condition
     const stockMatches = product.stock > state.stockQuantity;
 
-    const priceRangeMatches = (product.price > state.priceMin && product.price < state.priceMax) || (product.price == state.priceMin || product.price == state.priceMax);
+    // Check price range condition
+    const priceRange1Matches = (product.price > state.priceMin && product.price < state.priceMax) || (product.price == state.priceMin || product.price == state.priceMax);
+
+    let priceRanges = [];
+
+    state.priceRanges.forEach((priceRange) => {
+        let priceMin, priceMax;
+        if(priceRange.includes('-')) {
+            let range = priceRange.split('-');
+            priceMin = parseInt(range[0]);
+            priceMax = parseInt(range[1]);
+            let isInRange = (product.price > priceMin && product.price < priceMax) || (product.price == priceMin || product.price == priceMax)
+            priceRanges.push(isInRange);
+        }
+        else if(priceRange.includes('<')) {
+            priceMax = parseInt(priceRange.substring(1));
+            let isInRange = product.price <= priceMax;
+            priceRanges.push(isInRange);
+        }
+        else if(priceRange.includes('>')) {
+            priceMin = parseInt(priceRange.substring(1));
+            let isInRange = product.price >= priceMin;
+            priceRanges.push(isInRange);
+        }
+    });
+    if(priceRanges.length === 0) priceRanges = [true]; //if no checkbox is check show all products
+    console.log(priceRanges);
+    const priceRange2Matches = priceRanges.some(Boolean);  //logical OR on all ranges
+    //Check which price tab is active
+    const priceRangesMatches = tabSlider.classList.contains('active') ? priceRange1Matches : priceRange2Matches;
 
     // Only return products that meet all conditions
-    return categoryMatches && stockMatches && priceRangeMatches;
+    return categoryMatches && stockMatches && priceRangesMatches;
     });
 
     return filteredProducts;
@@ -102,16 +175,8 @@ const addPriceRangeSelection = () => {
     priceInput.forEach((input) => {
         input.addEventListener("input", debouncedInputNumberHandler);
     });
-    if (tabButtons) {
-        tabButtons.forEach((tabBtn, index) => {
-          tabBtn.addEventListener('click', () => {
-            tabButtons.forEach((btn) => btn.classList.remove('active'));
-            tabPanels.forEach((panel) => panel.classList.remove('active'));
-            tabBtn.classList.add('active');
-            tabPanels[index].classList.add('active');
-          });
-        });
-    }
+    let priceRanges = generatePriceRanges(state.priceMin, state.priceMax, 4); //prepare 4 price ranges
+    createCheckboxes(priceRanges);
 }
 const addStockQuantityFilter = () => {
     let stockQuantityInput = document.querySelector('.stock-quantity');
