@@ -12,20 +12,36 @@ async function fetchData() {
     const jsonData = await response.json();
     return jsonData.products; // Ensure correct data structure
 }
-
+function findMinPrice(products, maxVal) {
+    const minPrice = products.reduce((min, product) => product.price < min ? product.price : min, maxVal);  
+    return Math.floor(minPrice);
+}
 function findMaxPrice(products) {
     const maxPrice = products.reduce((max, product) => product.price > max ? product.price : max, 0);   
-    return Math.round(maxPrice);
+    return Math.ceil(maxPrice);
 }
-function updatePriceMax() {
-    const priceInput = document.querySelector(".price-input-max");
+function updatePrices() {
+    const priceInputMin = document.querySelector(".price-input-min");
+    const priceInputMax = document.querySelector(".price-input-max");
     const rangeInputMin = document.querySelector(".price-ranges .range-min");
     const rangeInputMax = document.querySelector(".price-ranges .range-max");
-    if(priceInput && rangeInputMin && rangeInputMax){
-        priceInput.value = state.priceMax;
+    if(priceInputMin && priceInputMax && rangeInputMin && rangeInputMax){
+        console.log(state.priceMin);
+        console.log(state.priceMax);
+        rangeInputMin.setAttribute("step", "1");
+        rangeInputMax.setAttribute("step", "1");
+        priceInputMin.value = state.priceMin;
+        priceInputMax.value = state.priceMax;
+        rangeInputMin.value = state.priceMin;
         rangeInputMax.value = state.priceMax;
+        rangeInputMin.setAttribute("min", state.priceMin);
+        rangeInputMax.setAttribute("min", state.priceMin);
         rangeInputMin.setAttribute("max", state.priceMax);
         rangeInputMax.setAttribute("max", state.priceMax);
+        console.log(priceInputMin.value);
+        console.log(priceInputMax.value);
+        console.log(rangeInputMin.value);
+        console.log(rangeInputMax.value);
     }
 }
 function attachTableEvents(){
@@ -61,11 +77,14 @@ const initialize = async () => {
     try {
         const products = await fetchData();
         const priceMax = findMaxPrice(products);
+        const priceMin = findMinPrice(products, priceMax);
+        console.log(priceMin, priceMax);
 
         updateState('products', products);
         updateState('displayedProducts', products); //at first all data will be displayed
         updateState('priceMax', priceMax);
-        updatePriceMax();
+        updateState('priceMin', priceMin);
+        updatePrices();
         applyStateModification();
         attachTableEvents();
         attachSortEvents(); // Function from `sort.js`

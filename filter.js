@@ -15,14 +15,14 @@ const debounce = (func, timeout = 500) => {
 const handleInputNumber = (e) => {
   let minPrice = Number(priceInput[0].value),
     maxPrice = Number(priceInput[1].value);
-    console.log(maxPrice <= rangeInput[1].max);
+
   if (maxPrice - minPrice >= priceGap && maxPrice <= rangeInput[1].max && minPrice >= rangeInput[0].min) {
     if (e.target.className.includes("price-input-min")) {
       rangeInput[0].value = minPrice;
-      range.style.left = (minPrice / rangeInput[0].max) * 100 + "%";
+      range.style.left = (minPrice / Number(rangeInput[0].max)) * 100 + "%";
     } else {
       rangeInput[1].value = maxPrice;
-      range.style.right = 100 - (maxPrice / rangeInput[1].max) * 100 + "%";
+      range.style.right = 100 - (maxPrice / Number(rangeInput[1].max)) * 100 + "%";
     }
   }
   else {       //incorrect value of input number price min or max
@@ -126,7 +126,6 @@ const filterData = (sortedProducts) => {
         }
     });
     if(priceRanges.length === 0) priceRanges = [true]; //if no checkbox is check show all products
-    console.log(priceRanges);
     const priceRange2Matches = priceRanges.some(Boolean);  //logical OR on all ranges
     //Check which price tab is active
     const priceRangesMatches = tabSlider.classList.contains('active') ? priceRange1Matches : priceRange2Matches;
