@@ -1,6 +1,7 @@
 import { state, updateState, applyStateModification } from './state.js';
 import { attachSortEvents } from './sort.js';
 import { setFiltering, updateSlider } from './filter.js';
+import { attachSearchEvents } from './search.js';
 
 const tableOutput = document.getElementById("productData");
 const tableHeaders = document.querySelectorAll(".tab-column");
@@ -100,6 +101,7 @@ const initialize = async () => {
         attachTableEvents();
         attachSortEvents(); // Function from `sort.js`
         setFiltering();    // Function from `filter.js`
+        attachSearchEvents();  // Function from `search.js`
     } catch (error) {
         console.error('Error initializing app:', error);
     }

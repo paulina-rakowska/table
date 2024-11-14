@@ -13,7 +13,8 @@ const state = {
   initialPriceMax: 10000.00,
   priceMin: 0.00,
   priceMax: 10000.00,
-  priceRanges: ['0.00-1000.00']
+  priceRanges: ['0.00-1000.00'],
+  searchQuery: '',       // Search query (for future implementation)
 };
 
 // Function to update state and re-render UI

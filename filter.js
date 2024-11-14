@@ -1,4 +1,5 @@
 import { state, updateState, applyStateModification } from './state.js';
+import { getSearchMatch } from './search.js';
 
 const rangeInput = document.querySelectorAll(".price-ranges .range"),
 priceInput = document.querySelectorAll(".price-inputs .input-number"),
@@ -93,22 +94,8 @@ function updateSlider(minPrice, maxPrice) {          //update progressbar taking
     range.style.left = (minPrice / Number(rangeInput[0].max)) * 100 + "%";
     range.style.right = 100 - (maxPrice / Number(rangeInput[1].max)) * 100 + "%";
 }
-const filterData = (sortedProducts) => {
-    const categorySelect = document.querySelector('.tab-category-dropdown');
-    let filterText = categorySelect.options[state.selectedCategory].innerText;
-    let tabSlider = document.querySelector('.tab-button-slider');
-    let filteredProducts = sortedProducts.filter(product => {
-          // Check category condition only if a category is selected
-    const categoryMatches = state.selectedCategory === 0 || product.category === filterText;
-
-    // Check stock condition
-    const stockMatches = product.stock > state.stockQuantity;
-
-    // Check price range condition
-    const priceRange1Matches = (product.price > state.priceMin && product.price < state.priceMax) || (product.price == state.priceMin || product.price == state.priceMax);
-
+function getPriceRanges(product) {
     let priceRanges = [];
-
     state.priceRanges.forEach((priceRange) => {
         let priceMin, priceMax;
         if(priceRange.includes('-')) {
@@ -129,13 +116,33 @@ const filterData = (sortedProducts) => {
             priceRanges.push(isInRange);
         }
     });
+    return priceRanges;
+}
+const filterData = (sortedProducts) => {
+    const categorySelect = document.querySelector('.tab-category-dropdown');
+    let filterText = categorySelect.options[state.selectedCategory].innerText;
+    let tabSlider = document.querySelector('.tab-button-slider');
+    let filteredProducts = sortedProducts.filter(product => {
+          // Check category condition only if a category is selected
+    const categoryMatches = state.selectedCategory === 0 || product.category === filterText;
+
+    // Check stock condition
+    const stockMatches = product.stock > state.stockQuantity;
+
+    // Check price range condition
+    const priceRange1Matches = (product.price > state.priceMin && product.price < state.priceMax) || (product.price == state.priceMin || product.price == state.priceMax);
+
+    let priceRanges = getPriceRanges(product);
+
     if(priceRanges.length === 0) priceRanges = [true]; //if no checkbox is check show all products
     const priceRange2Matches = priceRanges.some(Boolean);  //logical OR on all ranges
     //Check which price tab is active
     const priceRangesMatches = tabSlider.classList.contains('active') ? priceRange1Matches : priceRange2Matches;
-
+    let searchMatches = true;
+   // let searchMatches = (Object.values(product).indexOf(state.searchQuery) > -1) ? true : false;
+   searchMatches = getSearchMatch(product);
     // Only return products that meet all conditions
-    return categoryMatches && stockMatches && priceRangesMatches;
+    return categoryMatches && stockMatches && priceRangesMatches && searchMatches;
     });
 
     return filteredProducts;

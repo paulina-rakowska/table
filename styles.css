@@ -99,6 +99,7 @@ table.sortable th span {
 nav.tab-navigation {
     display: flex;
     flex-direction: row;
+	flex-wrap: wrap;
     align-items: center;
     justify-content: flex-start;
     gap: 15px;
@@ -123,7 +124,7 @@ nav.tab-navigation {
     display: block;
 	max-width: 100px;
 }
-nav.tab-navigation .input-number {
+nav.tab-navigation .input-number, nav.tab-navigation .input {
 	box-sizing: border-box;
 	border: 1px solid;
 	padding: 12px 15px;
@@ -267,4 +268,15 @@ nav.tab-navigation .input-number::-webkit-inner-spin-button {
 .checkbox-item {
     margin-bottom: 10px;
     flex: 0 0 50%;
+}
+.tab-search-input {
+	position: relative;
+}
+svg.search-loupe {
+	position: absolute;
+	top: 12px;
+	left: 15px;
+}
+input.tab-search.input {
+    padding-left: 40px;
 }
