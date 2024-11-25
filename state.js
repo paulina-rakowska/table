@@ -14,7 +14,9 @@ const state = {
   priceMin: 0.00,
   priceMax: 10000.00,
   priceRanges: ['0.00-1000.00'],
-  searchQuery: '',       // Search query (for future implementation)
+  searchQuery: '',       // Search query 
+  currentPage: 1,        // Current page for pagination
+  itemsPerPage: 10       // Number of items per page in pagination
 };
 
 // Function to update state and re-render UI
