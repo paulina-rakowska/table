@@ -141,7 +141,6 @@ const filterData = (sortedProducts) => {
     let searchMatches = true;
     let searched = getSearchMatch(product);
     searchMatches = searched.isMatched;
-
     // Only return products that meet all conditions
     return categoryMatches && stockMatches && priceRangesMatches && searchMatches;
     });

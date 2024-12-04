@@ -1,8 +1,9 @@
 import { state, updateState, applyStateModification } from './state.js';
 import { tableHeaders } from './table.js';
 
-function sortData() {
-  let sortedProducts = state.products.sort((a, b) => {
+function sortData(clearedProducts) {
+  let products = clearedProducts ? clearedProducts : state.products;
+  let sortedProducts = products.sort((a, b) => {
     const param = state.sortKey;
     if (state.sortOrder === 'ascending') {
       return a[param] < b[param] ? -1 : a[param] > b[param] ? 1 : 0;

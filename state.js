@@ -1,6 +1,7 @@
 import { renderTable } from './table.js';
 import { sortData } from './sort.js';
 import { filterData } from './filter.js';
+import { clearSearch } from './search.js';
 
 const state = {
   products: [],         // All products fetched from JSON
@@ -28,7 +29,10 @@ const updateState = (key, value) => {
 // Update displayed products based on current state
 const setDisplayedProducts = () => {
   // Sort products
-  let sortedProducts = sortData();
+  let clearedProducts = null;
+  clearedProducts = clearSearch();
+  
+  let sortedProducts = sortData(clearedProducts);
 
   // Filter by category, price or stock
   let filteredProducts = filterData(sortedProducts);
