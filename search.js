@@ -15,42 +15,43 @@ function clearSearch() {
         for (let [key, value] of Object.entries(product)) {
             if (typeof value === 'string' && containsHTMLTags(value)) {
                 // Remove HTML tags if the value is a string
-                console.log("przed" + value );
                 cleanedProduct[key] = removeHTMLTags(value);
-                console.log("po" + cleanedProduct[key] );
             } else {
                 // Copy the value as is if it's not a string
                 cleanedProduct[key] = value;
             }
         }
-        console.log(cleanedProduct);
         return cleanedProduct;
     });
     updateState('products', clearedProducts);
-    console.log(clearedProducts);
     return clearedProducts;
 };
 
 function getSearchMatch(product) {
-    let searchedKey = '';
-    let match = Object.keys(product).some((key) => {
+    let searchedKeys = [];
+    let match = Object.keys(product).filter((key) => {
         if (typeof product[key] !== "string") return false;
         let currentItem = product[key].toLowerCase();
         let isMatched = currentItem.indexOf(state.searchQuery) > -1;
-        searchedKey = key;
-        return isMatched;
+        if(isMatched ) {
+            searchedKeys.push(key);
+            return isMatched;
+        }
+        else return false;
     });
-    let highlightedContent = '';
-    let stringContent = product[searchedKey].toString();
-    if(state.searchQuery != '' && match ){
-        highlightedContent = stringContent.replace(
-            new RegExp(state.searchQuery, 'gi'),
-            '<span class="highlighted">$&</span>'
-        );
-    }
-    if(highlightedContent !== '') product[searchedKey] = highlightedContent;
+    for (var i = 0; i < searchedKeys.length; ++i) {
+        let highlightedContent = '';
+        let stringContent = product[searchedKeys[i]].toString();
+        if(state.searchQuery != '' && match.length > 0 ){
+            highlightedContent = stringContent.replace(
+                new RegExp(state.searchQuery, 'gi'),
+                '<span class="highlighted">$&</span>'
+            );
+        }
+        if(highlightedContent !== '') product[searchedKeys[i]] = highlightedContent;
+    } 
     return {
-        "isMatched": match,
+        "matched": match,
         "product": product
     }
 }
@@ -63,7 +64,6 @@ function attachSearchEvents() {
 
         timer = setTimeout(() => {
             updateState('searchQuery', searchPhrase);
-            console.log('state updated');
             applyStateModification();
         }, 500);
     });

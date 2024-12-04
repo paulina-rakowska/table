@@ -28,13 +28,11 @@ const handleInputNumber = (e) => {
   }
   else {       //incorrect value of input number price min or max
     if(e.target === priceInput[0]) {
-        console.log("wrong min price");
         minPrice = (minPrice < rangeInput[0].min) ? rangeInput[0].min : maxPrice - priceGap;
         priceInput[0].value = rangeInput[0].value = minPrice;  //wrong minprice, correct it
         range.style.left = (minPrice / rangeInput[0].max) * 100 + "%";
     }
     if(e.target === priceInput[1]) {
-        console.log("wrong max price");
         maxPrice = (maxPrice > rangeInput[1].max ) ? rangeInput[1].max : minPrice + priceGap;
         priceInput[1].value = rangeInput[1].value = maxPrice;  //wrong maxprice, correct it
         range.style.right = 100 - (priceInput[1].value / rangeInput[1].max) * 100 + "%";
@@ -140,7 +138,7 @@ const filterData = (sortedProducts) => {
     const priceRangesMatches = tabSlider.classList.contains('active') ? priceRange1Matches : priceRange2Matches;
     let searchMatches = true;
     let searched = getSearchMatch(product);
-    searchMatches = searched.isMatched;
+    searchMatches = searched.matched.length > 0;
     // Only return products that meet all conditions
     return categoryMatches && stockMatches && priceRangesMatches && searchMatches;
     });
