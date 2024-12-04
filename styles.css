@@ -280,3 +280,6 @@ svg.search-loupe {
 input.tab-search.input {
     padding-left: 40px;
 }
+.highlighted {
+    background-color: yellow;
+}

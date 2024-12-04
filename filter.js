@@ -139,8 +139,9 @@ const filterData = (sortedProducts) => {
     //Check which price tab is active
     const priceRangesMatches = tabSlider.classList.contains('active') ? priceRange1Matches : priceRange2Matches;
     let searchMatches = true;
-   // let searchMatches = (Object.values(product).indexOf(state.searchQuery) > -1) ? true : false;
-   searchMatches = getSearchMatch(product);
+    let searched = getSearchMatch(product);
+    searchMatches = searched.isMatched;
+
     // Only return products that meet all conditions
     return categoryMatches && stockMatches && priceRangesMatches && searchMatches;
     });
