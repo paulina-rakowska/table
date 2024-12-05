@@ -1,4 +1,4 @@
-import { state} from './state.js';
+import { state, applyStateModification  } from './state.js';
 
 function setTotalPages() {
    let totalPages = Math.ceil(state.displayedProducts.length / state.itemsPerPage);
@@ -8,7 +8,10 @@ function setTotalPages() {
 function getPagedProducts() {
   const start = (state.currentPage - 1) * state.itemsPerPage;
   const end = start + state.itemsPerPage;
-  let pagedProducts = state.displayedProducts.slice(start, end);
+  let pagedProducts = state.products.slice(start, end);
+  console.log(start);
+  console.log(end);
+  console.log(pagedProducts);
   return pagedProducts;
 }
 
@@ -34,6 +37,7 @@ function renderPaginationButtons() {
   }
 
   pageNumbers.innerHTML = pagesHtml;
+  applyStateModification();
 }
 
 function attachPaginationEvents() {

@@ -285,17 +285,24 @@ input.tab-search.input {
 }
 .pagination {
 	text-align: center;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
 }
 .pagination button {
 	background: none;
 	font-size: 13px;
 }
 .pagination button {
+	display: flex;
     background: none;
     font-size: 14px;
     border: 0 none;
     padding: 10px;
 	cursor: pointer;
+	align-items: center;
+	justify-content: center;
 }
 .pagination .page-number.active {
     font-weight: bold;
@@ -317,4 +324,9 @@ input.tab-search.input {
 .pagination .prev-page .pag-icon.fa-angle-left,
 .pagination .next-page .pag-icon.fa-angle-right {
     font-size: 24px;
+	height: 25px;
+}
+span.page-numbers {
+    flex-direction: row;
+    display: flex;
 }
