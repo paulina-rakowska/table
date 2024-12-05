@@ -3,7 +3,8 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="stylesheet" href="styles.css">
+   <link rel="stylesheet" href="css/font-awesome.min.css">
+	<link rel="stylesheet" href="css/styles.css">
 	<title>Table</title>
 </head>
 <body>
@@ -70,6 +71,13 @@
 
       </tbody>
    </table>
+   <div class="pagination">
+      <button class="first-page"><span class="pag-icon fa-step-backward"></span>First</button>
+      <button class="prev-page"><span class="pag-icon fa-angle-left"></span>Previous</button>
+      <span class="page-numbers"></span>
+      <button class="next-page">Next<span class="pag-icon fa-angle-right"></span></button>
+      <button class="last-page">Last<span class="pag-icon fa-step-forward"></span></button>
+   </div>
  
    <script src="state.js" type="module"></script>
    <script src="table.js" type="module"></script>

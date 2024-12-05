@@ -2,6 +2,7 @@ import { renderTable } from './table.js';
 import { sortData } from './sort.js';
 import { filterData } from './filter.js';
 import { clearSearch } from './search.js';
+import { getPagedProducts } from './pagination.js';
 
 const state = {
   products: [],         // All products fetched from JSON
@@ -17,13 +18,13 @@ const state = {
   priceRanges: ['0.00-1000.00'],
   searchQuery: '',       // Search query 
   currentPage: 1,        // Current page for pagination
-  itemsPerPage: 10       // Number of items per page in pagination
+  itemsPerPage: 10,       // Number of items per page in pagination
+  totalPages: 1
 };
 
 // Function to update state and re-render UI
 const updateState = (key, value) => {
   state[key] = value;
-  renderTable(); // This would call a function in `table.js` to update the UI
 };
 
 // Update displayed products based on current state
@@ -36,7 +37,8 @@ const setDisplayedProducts = () => {
 
   // Filter by category, price or stock
   let filteredProducts = filterData(sortedProducts);
-  state.displayedProducts = filteredProducts;
+  let pagedProducts = getPagedProducts(filteredProducts);
+  state.displayedProducts = pagedProducts;
 };
 
 // Apply filter and sort logic

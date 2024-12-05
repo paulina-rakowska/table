@@ -10,7 +10,7 @@ body{
 	color: #555;
 }
 
-table, nav{
+table, nav, .pagination{
 	width:  1000px;
 	margin: 30px auto;
 }
@@ -58,7 +58,7 @@ table img{
 	width:  60%;
 }
 .tab-column[aria-sort="descending"]::after {
-    background-image: url('images/arrow-down.svg');
+    background-image: url('../images/arrow-down.svg');
     width: 20px;
 	height: 20px;
     display: inline-block;
@@ -66,7 +66,7 @@ table img{
 	vertical-align: bottom;
 }
 .tab-column[aria-sort="ascending"]::after {
-    background-image: url('images/arrow-up.svg');
+    background-image: url('../images/arrow-up.svg');
     width: 20px;
 	height: 20px;
     display: inline-block;
@@ -282,4 +282,39 @@ input.tab-search.input {
 }
 .highlighted {
     background-color: yellow;
+}
+.pagination {
+	text-align: center;
+}
+.pagination button {
+	background: none;
+	font-size: 13px;
+}
+.pagination button {
+    background: none;
+    font-size: 14px;
+    border: 0 none;
+    padding: 10px;
+	cursor: pointer;
+}
+.pagination .page-number.active {
+    font-weight: bold;
+    background-color: #eee;
+    border-radius: 50%;
+    width: 36px;
+}
+.pagination .pag-icon {
+	font-family: FontAwesome;
+}
+.pagination .prev-page .pag-icon,
+.pagination .first-page .pag-icon {
+    margin-right: 7px;
+}
+.pagination .next-page .pag-icon,
+.pagination .last-page .pag-icon {
+    margin-left: 7px;
+}
+.pagination .prev-page .pag-icon.fa-angle-left,
+.pagination .next-page .pag-icon.fa-angle-right {
+    font-size: 24px;
 }

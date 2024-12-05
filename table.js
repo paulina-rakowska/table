@@ -2,6 +2,7 @@ import { state, updateState, applyStateModification } from './state.js';
 import { attachSortEvents } from './sort.js';
 import { setFiltering, updateSlider } from './filter.js';
 import { attachSearchEvents } from './search.js';
+import { setTotalPages, renderPaginationButtons, attachPaginationEvents } from './pagination.js';
 
 const tableOutput = document.getElementById("productData");
 const tableHeaders = document.querySelectorAll(".tab-column");
@@ -77,13 +78,13 @@ function getRow(product) {
     return row;
 }
 function renderTable() {
+    console.log("renderTable");
     let productData = '';
     state.displayedProducts.forEach(product => {
         productData += getRow(product);
     });
     tableOutput.innerHTML = productData;
 }
-
 const initialize = async () => {
     try {
         const products = await fetchData();
@@ -92,6 +93,8 @@ const initialize = async () => {
 
         updateState('products', products);
         updateState('displayedProducts', products); //at first all data will be displayed
+        const pagesCount = setTotalPages();
+        updateState("totalPages", pagesCount);
         updateState('priceMax', priceMax);
         updateState('priceMin', priceMin);
         updateState('initialPriceMax', priceMax);
@@ -102,6 +105,8 @@ const initialize = async () => {
         attachSortEvents(); // Function from `sort.js`
         setFiltering();    // Function from `filter.js`
         attachSearchEvents();  // Function from `search.js`
+        attachPaginationEvents(); // Function from `pagination.js` 
+        renderPaginationButtons();
     } catch (error) {
         console.error('Error initializing app:', error);
     }
