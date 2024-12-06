@@ -338,3 +338,9 @@ span.page-numbers {
     line-height: 24px;
     height: 36px;
 }
+.pagination .dots.left {
+	margin-left: 5px;
+}
+.pagination .dots.right {
+	margin-right: 5px;
+}

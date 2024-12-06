@@ -28,10 +28,10 @@ function renderPaginationButtons() {
       if(state.currentPage === i) activeClass = ' active';
       if (i <= 5) pagesHtml += `<button class="page-number${activeClass}" data-page="${i}">${i}</button>`;
     }
-    if(state.totalPages > 5 && state.currentPage !=6 ) pagesHtml += `<span class="dots">...</span>`;
+    if(state.totalPages > 5 && state.currentPage !=6 ) pagesHtml += `<span class="dots right">...</span>`;
     if(state.totalPages > 5 && state.currentPage > 5 && state.currentPage != state.totalPages) { 
       pagesHtml += `<button class="page-number active" data-page="${state.currentPage}">${state.currentPage}</button>`;
-      if(state.currentPage != state.totalPages-1) pagesHtml += `<span class="dots">...</span>`;
+      if(state.currentPage != state.totalPages-1) pagesHtml += `<span class="dots left">...</span>`;
     }
     let activeClass = '';
     if(state.currentPage === state.totalPages) activeClass = ' active';
