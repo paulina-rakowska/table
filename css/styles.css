@@ -344,3 +344,6 @@ span.page-numbers {
 .pagination .dots.right {
 	margin-right: 5px;
 }
+.page-number[data-page="5"] + .dots.right {
+    margin-left: 5px;
+}
