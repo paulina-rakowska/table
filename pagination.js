@@ -5,10 +5,10 @@ function setTotalPages() {
    return totalPages;
 }
 
-function getPagedProducts() {
+function getPagedProducts(filteredProducts) {
   const start = (state.currentPage - 1) * state.itemsPerPage;
   const end = start + state.itemsPerPage;
-  let pagedProducts = state.products.slice(start, end);
+  let pagedProducts = filteredProducts.slice(start, end);
   return pagedProducts;
 }
 

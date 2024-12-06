@@ -6,6 +6,15 @@ priceInput = document.querySelectorAll(".price-inputs .input-number"),
 range = document.querySelector(".price-slider .price-progress");
 let priceGap = 0.00;
 
+const getCategories = () => {
+    const categorySelect = document.querySelector('.tab-category-dropdown');
+    const uniqueCategories = [...new Set(state.products.map(product => product.category))];
+    uniqueCategories.forEach((category, index) => {
+        categorySelect.add(new Option(category, index + 1));
+    });
+    addCategoryDropdown(categorySelect);
+}
+
 const debounce = (func, timeout = 500) => {
     let timer;
     return (...args) => {
@@ -196,12 +205,7 @@ const addStockQuantityFilter = () => {
     });
 }
 const setFiltering = () => {
-    const categorySelect = document.querySelector('.tab-category-dropdown');
-    const uniqueCategories = [...new Set(state.products.map(product => product.category))];
-    uniqueCategories.forEach((category, index) => {
-        categorySelect.add(new Option(category, index + 1));
-    });
-    addCategoryDropdown(categorySelect);
+    getCategories();
     addPriceRangeSelection();
     addStockQuantityFilter();
 }

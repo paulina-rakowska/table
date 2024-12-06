@@ -32,9 +32,7 @@ const setDisplayedProducts = () => {
   // Sort products
   let clearedProducts = null;
   clearedProducts = clearSearch();
-  
   let sortedProducts = sortData(clearedProducts);
-
   // Filter by category, price or stock
   let filteredProducts = filterData(sortedProducts);
   let pagedProducts = getPagedProducts(filteredProducts);
