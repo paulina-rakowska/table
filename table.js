@@ -100,13 +100,13 @@ const initialize = async () => {
         updateState('initialPriceMax', priceMax);
         updateState('initialPriceMin', priceMin);
         updatePrices(state.priceMin, state.priceMax);
-        applyStateModification();
+        renderPaginationButtons();
         attachTableEvents();
         attachSortEvents(); // Function from `sort.js`
         setFiltering();    // Function from `filter.js`
         attachSearchEvents();  // Function from `search.js`
         attachPaginationEvents(); // Function from `pagination.js` 
-        renderPaginationButtons();
+        applyStateModification();
     } catch (error) {
         console.error('Error initializing app:', error);
     }

@@ -9,35 +9,42 @@ function getPagedProducts() {
   const start = (state.currentPage - 1) * state.itemsPerPage;
   const end = start + state.itemsPerPage;
   let pagedProducts = state.products.slice(start, end);
-  console.log(start);
-  console.log(end);
-  console.log(pagedProducts);
   return pagedProducts;
 }
 
 function renderPaginationButtons() {
   const pageNumbers = document.querySelector('.page-numbers');
+  const prev = document.querySelector('.prev-page');
+  const next = document.querySelector('.next-page');
+  const first = document.querySelector('.first-page');
+  const last = document.querySelector('.last-page');
   let pagesHtml = '';
-
-  if (state.totalPages <= 5) {
-    for (let i = 1; i <= state.totalPages; i++) {
+    prev.classList.remove('inactive');
+    next.classList.remove('inactive');
+    first.classList.remove('inactive');
+    last.classList.remove('inactive');
+    for (let i = 1; i < state.totalPages; i++) {
       let activeClass = '';
       if(state.currentPage === i) activeClass = ' active';
-      pagesHtml += `<button class="page-number${activeClass}" data-page="${i}">${i}</button>`;
+      if (i <= 5) pagesHtml += `<button class="page-number${activeClass}" data-page="${i}">${i}</button>`;
     }
-  } else {
-    // Render the first 5 pages as described and ellipsis
-    pagesHtml += `<button class="page-number" data-page="1">1</button>`;
-    pagesHtml += `<button class="page-number" data-page="2">2</button>`;
-    pagesHtml += `<button class="page-number" data-page="3">3</button>`;
-    pagesHtml += `<button class="page-number" data-page="4">4</button>`;
-    pagesHtml += `<button class="page-number" data-page="5">5</button>`;
-    pagesHtml += `<span>...</span>`;
-    pagesHtml += `<button class="page-number" data-page="${state.totalPages}">${state.totalPages}</button>`;
-  }
-
-  pageNumbers.innerHTML = pagesHtml;
-  applyStateModification();
+    if(state.totalPages > 5 && state.currentPage !=6 ) pagesHtml += `<span class="dots">...</span>`;
+    if(state.totalPages > 5 && state.currentPage > 5 && state.currentPage != state.totalPages) { 
+      pagesHtml += `<button class="page-number active" data-page="${state.currentPage}">${state.currentPage}</button>`;
+      if(state.currentPage != state.totalPages-1) pagesHtml += `<span class="dots">...</span>`;
+    }
+    let activeClass = '';
+    if(state.currentPage === state.totalPages) activeClass = ' active';
+    pagesHtml += `<button class="page-number${activeClass}" data-page="${state.totalPages}">${state.totalPages}</button>`;
+    pageNumbers.innerHTML = pagesHtml;
+    if(state.currentPage == 1) {
+      prev.classList.add('inactive');
+      first.classList.add('inactive');
+    }
+    if(state.currentPage == state.totalPages) {
+      next.classList.add('inactive');
+      last.classList.add('inactive');
+    }
 }
 
 function attachPaginationEvents() {
@@ -56,6 +63,7 @@ function attachPaginationEvents() {
         state.currentPage = parseInt(button.getAttribute('data-page'));
       }
       renderPaginationButtons();
+      applyStateModification();
     }
   });
 }

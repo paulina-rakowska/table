@@ -330,3 +330,11 @@ span.page-numbers {
     flex-direction: row;
     display: flex;
 }
+.pagination button.inactive {
+    color: #999999;
+	cursor: default;
+}
+.pagination .dots {
+    line-height: 24px;
+    height: 36px;
+}

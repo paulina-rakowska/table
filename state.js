@@ -38,7 +38,6 @@ const setDisplayedProducts = () => {
   // Filter by category, price or stock
   let filteredProducts = filterData(sortedProducts);
   let pagedProducts = getPagedProducts(filteredProducts);
-  console.log(pagedProducts);
   state.displayedProducts = pagedProducts;
 };
 

@@ -1,184 +1,904 @@
 {
-    "products":[
-                {
-                    "index": 1,
-                    "productName": "Laptop", 
-                    "category": "Electronics", 
-                    "price": 999.99, 
-                    "stock": 25, 
-                    "rating": 4.5,
-                    "productionDate": "2023-01-22"
-                },
-                {
-                    "index": 2,
-                    "productName": "Smartphone", 
-                    "category": "Electronics", 
-                    "price": 699.99, 
-                    "stock": 50, 
-                    "rating": 4.2,
-                    "productionDate": "2024-06-19"
-                }, 
-                {
-                    "index": 3,
-                    "productName": "Headphones", 
-                    "category": "Electronics", 
-                    "price": 199.99, 
-                    "stock": 100, 
-                    "rating": 4.7,
-                    "productionDate": "2019-03-08"
-                },
-                {
-                    "index": 4,
-                    "productName": "Coffee Maker", 
-                    "category": "Home Appliances", 
-                    "price": 49.99, 
-                    "stock": 30, 
-                    "rating": 4.1,
-                    "productionDate": "2021-09-15"
-                },
-                {
-                    "index": 5,
-                    "productName": "Blender", 
-                    "category": "Home Appliances", 
-                    "price": 89.99, 
-                    "stock": 20, 
-                    "rating": 3.9,
-                    "productionDate": "2022-07-04"
-                },
-                {
-                    "index": 6,
-                    "productName": "Microwave Oven", 
-                    "category": "Home Appliances", 
-                    "price": 129.99, 
-                    "stock": 15, 
-                    "rating": 4.0,
-                    "productionDate": "2020-08-26"
-                },
-                {
-                    "index": 7,
-                    "productName": "Office Chair", 
-                    "category": "Furniture", 
-                    "price": 149.99, 
-                    "stock": 10, 
-                    "rating": 4.3,
-                    "productionDate": "2021-03-21"
-                },       
-                {
-                    "index": 8,
-                    "productName": "Desk Lamp", 
-                    "category": "Furniture", 
-                    "price": 39.99, 
-                    "stock": 60, 
-                    "rating": 4.4,
-                    "productionDate": "2018-11-12"
-                },
-                {
-                    "index": 9,
-                    "productName": "Dining Table", 
-                    "category": "Furniture", 
-                    "price": 299.99, 
-                    "stock": 5, 
-                    "rating": 4.6,
-                    "productionDate": "2017-11-30"
-                },
-                {
-                    "index": 10,
-                    "productName": "Running Shoes", 
-                    "category": "Sportswear", 
-                    "price": 79.99, 
-                    "stock": 40, 
-                    "rating": 4.8,
-                    "productionDate": "2024-09-18"
-                },
-                {
-                    "index": 11,
-                    "productName": "Yoga Mat", 
-                    "category": "Sportswear", 
-                    "price": 29.99, 
-                    "stock": 80, 
-                    "rating": 4.2,
-                    "productionDate": "2023-12-14"
-                },
-                {
-                    "index": 12,
-                    "productName": "Tennis Racket", 
-                    "category": "Sportswear", 
-                    "price": 109.99, 
-                    "stock": 12, 
-                    "rating": 4.5,
-                    "productionDate": "2014-05-09"
-                },
-                {
-                    "index": 13,
-                    "productName": "Washing Machine", 
-                    "category": "Home Appliances", 
-                    "price": 499.99, 
-                    "stock": 7, 
-                    "rating": 4.0,
-                    "productionDate": "2016-07-13"
-                },
-                {
-                    "index": 14,
-                    "productName": "Refrigerator", 
-                    "category": "Home Appliances", 
-                    "price": 899.99, 
-                    "stock": 3, 
-                    "rating": 4.4,
-                    "productionDate": "2015-04-28"
-                },
-                {
-                    "index": 15,
-                    "productName": "Electric Kettle", 
-                    "category": "Home Appliances", 
-                    "price": 24.99, 
-                    "stock": 100, 
-                    "rating": 3.8,
-                    "productionDate": "2019-05-04"
-                },
-                {
-                    "index": 16,
-                    "productName": "Sofa", 
-                    "category": "Furniture", 
-                    "price": 599.99, 
-                    "stock": 2, 
-                    "rating": 4.7,
-                    "productionDate": "2022-10-31"
-                },
-                {
-                    "index": 17,
-                    "productName": "Bookshelf", 
-                    "category": "Furniture", 
-                    "price": 119.99, 
-                    "stock": 15, 
-                    "rating": 4.5,
-                    "productionDate": "2021-02-05"
-                },
-                {
-                    "index": 18,
-                    "productName": "Wireless Mouse", 
-                    "category": "Electronics", 
-                    "price": 29.99, 
-                    "stock": 75, 
-                    "rating": 4.3,
-                    "productionDate": "2023-07-12"
-                },
-                {
-                    "index": 19,
-                    "productName": "Gaming Console", 
-                    "category": "Electronics", 
-                    "price": 399.99, 
-                    "stock": 10, 
-                    "rating": 4.6,
-                    "productionDate": "2018-01-05"
-                },
-                {
-                    "index": 20,
-                    "productName": "Basketball", 
-                    "category": "Sportswear", 
-                    "price": 25.99, 
-                    "stock": 30, 
-                    "rating": 4.1,
-                    "productionDate": "2022-09-27"
-                }
+    "products": [
+        {
+            "index": 1,
+            "productName": "Laptop",
+            "category": "Electronics",
+            "price": 999.99,
+            "stock": 25,
+            "rating": 4.5,
+            "productionDate": "2023-01-22"
+        },
+        {
+            "index": 2,
+            "productName": "Smartphone",
+            "category": "Electronics",
+            "price": 699.99,
+            "stock": 50,
+            "rating": 4.2,
+            "productionDate": "2024-06-19"
+        },
+        {
+            "index": 3,
+            "productName": "Headphones",
+            "category": "Electronics",
+            "price": 199.99,
+            "stock": 100,
+            "rating": 4.7,
+            "productionDate": "2019-03-08"
+        },
+        {
+            "index": 4,
+            "productName": "Coffee Maker",
+            "category": "Home Appliances",
+            "price": 49.99,
+            "stock": 30,
+            "rating": 4.1,
+            "productionDate": "2021-09-15"
+        },
+        {
+            "index": 5,
+            "productName": "Blender",
+            "category": "Home Appliances",
+            "price": 89.99,
+            "stock": 20,
+            "rating": 3.9,
+            "productionDate": "2022-07-04"
+        },
+        {
+            "index": 6,
+            "productName": "Microwave Oven",
+            "category": "Home Appliances",
+            "price": 129.99,
+            "stock": 15,
+            "rating": 4.0,
+            "productionDate": "2020-08-26"
+        },
+        {
+            "index": 7,
+            "productName": "Office Chair",
+            "category": "Furniture",
+            "price": 149.99,
+            "stock": 10,
+            "rating": 4.3,
+            "productionDate": "2021-03-21"
+        },
+        {
+            "index": 8,
+            "productName": "Desk Lamp",
+            "category": "Furniture",
+            "price": 39.99,
+            "stock": 60,
+            "rating": 4.4,
+            "productionDate": "2018-11-12"
+        },
+        {
+            "index": 9,
+            "productName": "Dining Table",
+            "category": "Furniture",
+            "price": 299.99,
+            "stock": 5,
+            "rating": 4.6,
+            "productionDate": "2017-11-30"
+        },
+        {
+            "index": 10,
+            "productName": "Running Shoes",
+            "category": "Sportswear",
+            "price": 79.99,
+            "stock": 40,
+            "rating": 4.8,
+            "productionDate": "2024-09-18"
+        },
+        {
+            "index": 11,
+            "productName": "Yoga Mat",
+            "category": "Sportswear",
+            "price": 29.99,
+            "stock": 80,
+            "rating": 4.2,
+            "productionDate": "2023-12-14"
+        },
+        {
+            "index": 12,
+            "productName": "Tennis Racket",
+            "category": "Sportswear",
+            "price": 109.99,
+            "stock": 12,
+            "rating": 4.5,
+            "productionDate": "2014-05-09"
+        },
+        {
+            "index": 13,
+            "productName": "Washing Machine",
+            "category": "Home Appliances",
+            "price": 499.99,
+            "stock": 7,
+            "rating": 4.0,
+            "productionDate": "2016-07-13"
+        },
+        {
+            "index": 14,
+            "productName": "Refrigerator",
+            "category": "Home Appliances",
+            "price": 899.99,
+            "stock": 3,
+            "rating": 4.4,
+            "productionDate": "2015-04-28"
+        },
+        {
+            "index": 15,
+            "productName": "Electric Kettle",
+            "category": "Home Appliances",
+            "price": 24.99,
+            "stock": 100,
+            "rating": 3.8,
+            "productionDate": "2019-05-04"
+        },
+        {
+            "index": 16,
+            "productName": "Sofa",
+            "category": "Furniture",
+            "price": 599.99,
+            "stock": 2,
+            "rating": 4.7,
+            "productionDate": "2022-10-31"
+        },
+        {
+            "index": 17,
+            "productName": "Bookshelf",
+            "category": "Furniture",
+            "price": 119.99,
+            "stock": 15,
+            "rating": 4.5,
+            "productionDate": "2021-02-05"
+        },
+        {
+            "index": 18,
+            "productName": "Wireless Mouse",
+            "category": "Electronics",
+            "price": 29.99,
+            "stock": 75,
+            "rating": 4.3,
+            "productionDate": "2023-07-12"
+        },
+        {
+            "index": 19,
+            "productName": "Gaming Console",
+            "category": "Electronics",
+            "price": 399.99,
+            "stock": 10,
+            "rating": 4.6,
+            "productionDate": "2018-01-05"
+        },
+        {
+            "index": 20,
+            "productName": "Basketball",
+            "category": "Sportswear",
+            "price": 25.99,
+            "stock": 30,
+            "rating": 4.1,
+            "productionDate": "2022-09-27"
+        },
+        {
+            "index": 21,
+            "productName": "Speakers",
+            "category": "Electronics",
+            "price": 59.99,
+            "stock": 45,
+            "rating": 4.4,
+            "productionDate": "2023-05-15"
+        },
+        {
+            "index": 22,
+            "productName": "Tablet",
+            "category": "Electronics",
+            "price": 499.99,
+            "stock": 60,
+            "rating": 4.5,
+            "productionDate": "2024-01-16"
+        },
+        {
+            "index": 23,
+            "productName": "Electric Toothbrush",
+            "category": "Health",
+            "price": 29.99,
+            "stock": 80,
+            "rating": 4.3,
+            "productionDate": "2022-11-20"
+        },
+        {
+            "index": 24,
+            "productName": "Smartwatch",
+            "category": "Electronics",
+            "price": 199.99,
+            "stock": 100,
+            "rating": 4.2,
+            "productionDate": "2025-02-14"
+        },
+        {
+            "index": 25,
+            "productName": "Camera",
+            "category": "Electronics",
+            "price": 599.99,
+            "stock": 30,
+            "rating": 4.5,
+            "productionDate": "2023-08-09"
+        },
+        {
+            "index": 26,
+            "productName": "Vacuum Cleaner",
+            "category": "Home Appliances",
+            "price": 149.99,
+            "stock": 15,
+            "rating": 4.0,
+            "productionDate": "2020-01-30"
+        },
+        {
+            "index": 27,
+            "productName": "Iron",
+            "category": "Home Appliances",
+            "price": 34.99,
+            "stock": 40,
+            "rating": 3.7,
+            "productionDate": "2019-12-23"
+        },
+        {
+            "index": 28,
+            "productName": "Slow Cooker",
+            "category": "Home Appliances",
+            "price": 44.99,
+            "stock": 25,
+            "rating": 4.1,
+            "productionDate": "2021-07-19"
+        },
+        {
+            "index": 29,
+            "productName": "Grill",
+            "category": "Home Appliances",
+            "price": 79.99,
+            "stock": 13,
+            "rating": 4.3,
+            "productionDate": "2022-06-11"
+        },
+        {
+            "index": 30,
+            "productName": "Fitness Tracker",
+            "category": "Electronics",
+            "price": 49.99,
+            "stock": 80,
+            "rating": 4.2,
+            "productionDate": "2023-08-25"
+        },
+        {
+            "index": 31,
+            "productName": "Blender Bottle",
+            "category": "Sportswear",
+            "price": 14.99,
+            "stock": 150,
+            "rating": 4.0,
+            "productionDate": "2022-10-10"
+        },
+        {
+            "index": 32,
+            "productName": "Workout T-Shirt",
+            "category": "Sportswear",
+            "price": 19.99,
+            "stock": 200,
+            "rating": 4.3,
+            "productionDate": "2023-01-15"
+        },
+        {
+            "index": 33,
+            "productName": "Running Cap",
+            "category": "Sportswear",
+            "price": 12.99,
+            "stock": 100,
+            "rating": 4.5,
+            "productionDate": "2023-05-10"
+        },
+        {
+            "index": 34,
+            "productName": "Bluetooth Speaker",
+            "category": "Electronics",
+            "price": 45.99,
+            "stock": 70,
+            "rating": 4.4,
+            "productionDate": "2024-03-18"
+        },
+        {
+            "index": 35,
+            "productName": "Water Purifier",
+            "category": "Home Appliances",
+            "price": 129.99,
+            "stock": 12,
+            "rating": 3.9,
+            "productionDate": "2021-11-10"
+        },
+        {
+            "index": 36,
+            "productName": "Electric Grill",
+            "category": "Home Appliances",
+            "price": 59.99,
+            "stock": 18,
+            "rating": 4.1,
+            "productionDate": "2020-05-25"
+        },
+        {
+            "index": 37,
+            "productName": "Standing Desk",
+            "category": "Furniture",
+            "price": 249.99,
+            "stock": 15,
+            "rating": 4.5,
+            "productionDate": "2022-03-03"
+        },
+        {
+            "index": 38,
+            "productName": "Wheelchair",
+            "category": "Health",
+            "price": 199.99,
+            "stock": 5,
+            "rating": 4.6,
+            "productionDate": "2023-09-20"
+        },
+        {
+            "index": 39,
+            "productName": "Treadmill",
+            "category": "Sportswear",
+            "price": 499.99,
+            "stock": 8,
+            "rating": 4.2,
+            "productionDate": "2023-12-05"
+        },
+        {
+            "index": 40,
+            "productName": "Dumbbell Set",
+            "category": "Sportswear",
+            "price": 60.99,
+            "stock": 20,
+            "rating": 4.4,
+            "productionDate": "2024-04-12"
+        },
+        {
+            "index": 41,
+            "productName": "Drill Machine",
+            "category": "Tools",
+            "price": 89.99,
+            "stock": 35,
+            "rating": 4.3,
+            "productionDate": "2022-02-28"
+        },
+        {
+            "index": 42,
+            "productName": "Circular Saw",
+            "category": "Tools",
+            "price": 119.99,
+            "stock": 20,
+            "rating": 4.5,
+            "productionDate": "2021-09-09"
+        },
+        {
+            "index": 43,
+            "productName": "Screwdriver Set",
+            "category": "Tools",
+            "price": 29.99,
+            "stock": 100,
+            "rating": 4.7,
+            "productionDate": "2019-07-14"
+        },
+        {
+            "index": 44,
+            "productName": "Toolbox",
+            "category": "Tools",
+            "price": 49.99,
+            "stock": 80,
+            "rating": 4.6,
+            "productionDate": "2023-11-20"
+        },
+        {
+            "index": 45,
+            "productName": "Jigsaw Puzzle",
+            "category": "Toys",
+            "price": 15.99,
+            "stock": 200,
+            "rating": 4.4,
+            "productionDate": "2023-02-25"
+        },
+        {
+            "index": 46,
+            "productName": "Board Game",
+            "category": "Toys",
+            "price": 29.99,
+            "stock": 120,
+            "rating": 4.5,
+            "productionDate": "2023-05-20"
+        },
+        {
+            "index": 47,
+            "productName": "Action Figure",
+            "category": "Toys",
+            "price": 14.99,
+            "stock": 140,
+            "rating": 4.3,
+            "productionDate": "2022-11-30"
+        },
+        {
+            "index": 48,
+            "productName": "Lego Set",
+            "category": "Toys",
+            "price": 59.99,
+            "stock": 60,
+            "rating": 4.8,
+            "productionDate": "2023-10-15"
+        },
+        {
+            "index": 49,
+            "productName": "Stuffed Animal",
+            "category": "Toys",
+            "price": 19.99,
+            "stock": 150,
+            "rating": 4.6,
+            "productionDate": "2022-08-18"
+        },
+        {
+            "index": 50,
+            "productName": "Razor",
+            "category": "Health",
+            "price": 19.99,
+            "stock": 75,
+            "rating": 4.2,
+            "productionDate": "2022-06-15"
+        },
+        {
+            "index": 51,
+            "productName": "Hair Dryer",
+            "category": "Health",
+            "price": 39.99,
+            "stock": 60,
+            "rating": 4.3,
+            "productionDate": "2023-01-05"
+        },
+        {
+            "index": 52,
+            "productName": "Calorie Monitor",
+            "category": "Health",
+            "price": 29.99,
+            "stock": 50,
+            "rating": 4.1,
+            "productionDate": "2023-11-03"
+        },
+        {
+            "index": 53,
+            "productName": "Back Support",
+            "category": "Health",
+            "price": 21.99,
+            "stock": 25,
+            "rating": 4.4,
+            "productionDate": "2022-12-12"
+        },
+        {
+            "index": 54,
+            "productName": "First Aid Kit",
+            "category": "Health",
+            "price": 19.99,
+            "stock": 30,
+            "rating": 4.7,
+            "productionDate": "2023-07-07"
+        },
+        {
+            "index": 55,
+            "productName": "Yoga Ball",
+            "category": "Sportswear",
+            "price": 24.99,
+            "stock": 55,
+            "rating": 4.4,
+            "productionDate": "2024-05-17"
+        },
+        {
+            "index": 56,
+            "productName": "Ankle Weights",
+            "category": "Sportswear",
+            "price": 17.99,
+            "stock": 35,
+            "rating": 4.6,
+            "productionDate": "2023-10-15"
+        },
+        {
+            "index": 57,
+            "productName": "Protein Powder",
+            "category": "Health",
+            "price": 29.99,
+            "stock": 95,
+            "rating": 4.4,
+            "productionDate": "2022-01-08"
+        },
+        {
+            "index": 58,
+            "productName": "Foam Roller",
+            "category": "Sportswear",
+            "price": 34.99,
+            "stock": 18,
+            "rating": 4.3,
+            "productionDate": "2021-04-21"
+        },
+        {
+            "index": 59,
+            "productName": "Gym Bag",
+            "category": "Sportswear",
+            "price": 49.99,
+            "stock": 40,
+            "rating": 4.5,
+            "productionDate": "2024-06-28"
+        },
+        {
+            "index": 60,
+            "productName": "Chess Set",
+            "category": "Toys",
+            "price": 39.99,
+            "stock": 30,
+            "rating": 4.6,
+            "productionDate": "2022-03-20"
+        },
+        {
+            "index": 61,
+            "productName": "Synthesizer",
+            "category": "Electronics",
+            "price": 159.99,
+            "stock": 20,
+            "rating": 4.5,
+            "productionDate": "2022-04-10"
+        },
+        {
+            "index": 62,
+            "productName": "Ukelele",
+            "category": "Electronics",
+            "price": 49.99,
+            "stock": 45,
+            "rating": 4.4,
+            "productionDate": "2023-01-30"
+        },
+        {
+            "index": 63,
+            "productName": "DJ Mixer",
+            "category": "Electronics",
+            "price": 349.99,
+            "stock": 8,
+            "rating": 4.7,
+            "productionDate": "2021-12-02"
+        },
+        {
+            "index": 64,
+            "productName": "Electric Guitar",
+            "category": "Electronics",
+            "price": 199.99,
+            "stock": 6,
+            "rating": 4.8,
+            "productionDate": "2023-06-28"
+        },
+        {
+            "index": 65,
+            "productName": "Violin",
+            "category": "Electronics",
+            "price": 149.99,
+            "stock": 20,
+            "rating": 4.5,
+            "productionDate": "2022-11-22"
+        },
+        {
+            "index": 66,
+            "productName": "Bike Helmet",
+            "category": "Sportswear",
+            "price": 34.99,
+            "stock": 50,
+            "rating": 4.3,
+            "productionDate": "2023-09-19"
+        },
+        {
+            "index": 67,
+            "productName": "Sunglasses",
+            "category": "Fashion",
+            "price": 24.99,
+            "stock": 70,
+            "rating": 4.2,
+            "productionDate": "2023-07-15"
+        },
+        {
+            "index": 68,
+            "productName": "Backpack",
+            "category": "Fashion",
+            "price": 45.99,
+            "stock": 90,
+            "rating": 4.4,
+            "productionDate": "2021-10-04"
+        },
+        {
+            "index": 69,
+            "productName": "Leather Boots",
+            "category": "Fashion",
+            "price": 129.99,
+            "stock": 30,
+            "rating": 4.7,
+            "productionDate": "2019-11-13"
+        },
+        {
+            "index": 70,
+            "productName": "Sneakers",
+            "category": "Fashion",
+            "price": 79.99,
+            "stock": 60,
+            "rating": 4.6,
+            "productionDate": "2023-05-02"
+        },
+        {
+            "index": 71,
+            "productName": "Trench Coat",
+            "category": "Fashion",
+            "price": 89.99,
+            "stock": 25,
+            "rating": 4.2,
+            "productionDate": "2023-09-08"
+        },
+        {
+            "index": 72,
+            "productName": "Sweatshirt",
+            "category": "Fashion",
+            "price": 39.99,
+            "stock": 50,
+            "rating": 4.3,
+            "productionDate": "2023-08-30"
+        },
+        {
+            "index": 73,
+            "productName": "Scissors",
+            "category": "Tools",
+            "price": 10.99,
+            "stock": 100,
+            "rating": 4.6,
+            "productionDate": "2022-09-06"
+        },
+        {
+            "index": 74,
+            "productName": "Cordless Drill",
+            "category": "Tools",
+            "price": 179.99,
+            "stock": 18,
+            "rating": 4.7,
+            "productionDate": "2020-08-24"
+        },
+        {
+            "index": 75,
+            "productName": "Tape Measure",
+            "category": "Tools",
+            "price": 9.99,
+            "stock": 150,
+            "rating": 4.5,
+            "productionDate": "2023-06-11"
+        },
+        {
+            "index": 76,
+            "productName": "Air Compressor",
+            "category": "Tools",
+            "price": 139.99,
+            "stock": 10,
+            "rating": 4.8,
+            "productionDate": "2023-10-01"
+        },
+        {
+            "index": 77,
+            "productName": "Ratchet Set",
+            "category": "Tools",
+            "price": 54.99,
+            "stock": 20,
+            "rating": 4.4,
+            "productionDate": "2021-01-12"
+        },
+        {
+            "index": 78,
+            "productName": "Baby Stroller",
+            "category": "Baby Products",
+            "price": 109.99,
+            "stock": 40,
+            "rating": 4.5,
+            "productionDate": "2024-02-20"
+        },
+        {
+            "index": 79,
+            "productName": "Baby Monitor",
+            "category": "Baby Products",
+            "price": 79.99,
+            "stock": 30,
+            "rating": 4.3,
+            "productionDate": "2022-12-24"
+        },
+        {
+            "index": 80,
+            "productName": "Diaper Bag",
+            "category": "Baby Products",
+            "price": 49.99,
+            "stock": 25,
+            "rating": 4.4,
+            "productionDate": "2023-04-15"
+        },
+        {
+            "index": 81,
+            "productName": "Baby Crib",
+            "category": "Baby Products",
+            "price": 199.99,
+            "stock": 5,
+            "rating": 4.6,
+            "productionDate": "2023-03-30"
+        },
+        {
+            "index": 82,
+            "productName": "Pacifier",
+            "category": "Baby Products",
+            "price": 5.99,
+            "stock": 200,
+            "rating": 4.2,
+            "productionDate": "2023-07-21"
+        },
+        {
+            "index": 83,
+            "productName": "Baby Bathtub",
+            "category": "Baby Products",
+            "price": 29.99,
+            "stock": 15,
+            "rating": 4.5,
+            "productionDate": "2022-11-25"
+        },
+        {
+            "index": 84,
+            "productName": "Baby Bottle",
+            "category": "Baby Products",
+            "price": 19.99,
+            "stock": 60,
+            "rating": 4.3,
+            "productionDate": "2022-05-12"
+        },
+        {
+            "index": 85,
+            "productName": "Car Seat",
+            "category": "Baby Products",
+            "price": 149.99,
+            "stock": 10,
+            "rating": 4.7,
+            "productionDate": "2023-02-18"
+        },
+        {
+            "index": 86,
+            "productName": "Stainless Steel Pot",
+            "category": "Kitchen",
+            "price": 34.99,
+            "stock": 40,
+            "rating": 4.2,
+            "productionDate": "2023-09-04"
+        },
+        {
+            "index": 87,
+            "productName": "Pressure Cooker",
+            "category": "Kitchen",
+            "price": 89.99,
+            "stock": 12,
+            "rating": 4.4,
+            "productionDate": "2021-11-14"
+        },
+        {
+            "index": 88,
+            "productName": "Knife Set",
+            "category": "Kitchen",
+            "price": 49.99,
+            "stock": 20,
+            "rating": 4.5,
+            "productionDate": "2022-09-22"
+        },
+        {
+            "index": 89,
+            "productName": "Mandoline Slicer",
+            "category": "Kitchen",
+            "price": 24.99,
+            "stock": 50,
+            "rating": 4.1,
+            "productionDate": "2023-08-07"
+        },
+        {
+            "index": 90,
+            "productName": "Blender",
+            "category": "Kitchen",
+            "price": 64.99,
+            "stock": 30,
+            "rating": 4.3,
+            "productionDate": "2023-03-11"
+        },
+        {
+            "index": 91,
+            "productName": "Oven Mitts",
+            "category": "Kitchen",
+            "price": 9.99,
+            "stock": 70,
+            "rating": 4.4,
+            "productionDate": "2022-06-04"
+        },
+        {
+            "index": 92,
+            "productName": "Coffee Mug",
+            "category": "Kitchen",
+            "price": 7.99,
+            "stock": 200,
+            "rating": 4.6,
+            "productionDate": "2023-02-26"
+        },
+        {
+            "index": 93,
+            "productName": "Spice Rack",
+            "category": "Kitchen",
+            "price": 29.99,
+            "stock": 40,
+            "rating": 4.5,
+            "productionDate": "2023-05-18"
+        },
+        {
+            "index": 94,
+            "productName": "Toaster",
+            "category": "Kitchen",
+            "price": 39.99,
+            "stock": 15,
+            "rating": 4.2,
+            "productionDate": "2022-12-02"
+        },
+        {
+            "index": 95,
+            "productName": "Wine Opener",
+            "category": "Kitchen",
+            "price": 14.99,
+            "stock": 60,
+            "rating": 4.3,
+            "productionDate": "2023-07-10"
+        },
+        {
+            "index": 96,
+            "productName": "Cutting Board",
+            "category": "Kitchen",
+            "price": 19.99,
+            "stock": 80,
+            "rating": 4.4,
+            "productionDate": "2023-06-01"
+        },
+        {
+            "index": 97,
+            "productName": "Dining Set",
+            "category": "Furniture",
+            "price": 399.99,
+            "stock": 3,
+            "rating": 4.6,
+            "productionDate": "2021-10-24"
+        },
+        {
+            "index": 98,
+            "productName": "Curtains",
+            "category": "Home Decor",
+            "price": 29.99,
+            "stock": 50,
+            "rating": 4.3,
+            "productionDate": "2022-07-29"
+        },
+        {
+            "index": 99,
+            "productName": "Floor Lamp",
+            "category": "Home Decor",
+            "price": 69.99,
+            "stock": 20,
+            "rating": 4.5,
+            "productionDate": "2023-04-20"
+        },
+        {
+            "index": 100,
+            "productName": "Wall Art",
+            "category": "Home Decor",
+            "price": 59.99,
+            "stock": 25,
+            "rating": 4.4,
+            "productionDate": "2023-09-12"
+        }
     ]
 }
