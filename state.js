@@ -37,10 +37,13 @@ const setDisplayedProducts = () => {
   let filteredProducts = filterData(sortedProducts);
   let pagedProducts = getPagedProducts(filteredProducts);
   state.displayedProducts = pagedProducts;
-  console.log(filteredProducts.length);
-  console.log(state.products.length);
 
-  renderPaginationButtons(filteredProducts);
+  let changeTotal = filteredProducts.length != state.products.length && Math.ceil(filteredProducts.length / state.itemsPerPage) != state.totalPages ? true : false;
+  console.log(filteredProducts);
+  console.log(state.products.length);
+  console.log(state.totalPages);
+  console.log(changeTotal);
+  renderPaginationButtons(filteredProducts, changeTotal);
 };
 
 // Apply filter and sort logic

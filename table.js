@@ -93,7 +93,7 @@ const initialize = async () => {
 
         updateState('products', products);
         updateState('displayedProducts', products); //at first all data will be displayed
-        const pagesCount = setTotalPages(true);
+        const pagesCount = setTotalPages(state.products, false);
         updateState("totalPages", pagesCount);
         updateState('priceMax', priceMax);
         updateState('priceMin', priceMin);

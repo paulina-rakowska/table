@@ -1,27 +1,25 @@
 import { state, updateState, applyStateModification  } from './state.js';
 
-function setTotalPages(filteredProducts) {
-   let products = filteredProducts ? filteredProducts : state.products;
+function setTotalPages(filteredProducts, changeTotal) {
+   let products = changeTotal ? filteredProducts : state.products;
    let totalPages = Math.ceil(products.length / state.itemsPerPage);
    return totalPages;
 }
 
 function getPagedProducts(filteredProducts) {
-  console.log("getPagedProducts");
   const start = (state.currentPage - 1) * state.itemsPerPage;
   const end = start + state.itemsPerPage;
   let pagedProducts = filteredProducts.slice(start, end);
   return pagedProducts;
 }
 
-function renderPaginationButtons(filteredProducts) {
-  console.log("renderpagination");
-  let totalPages = setTotalPages(filteredProducts);
-  console.log(filteredProducts);
-  if(filteredProducts){
+function renderPaginationButtons(filteredProducts, changeTotal) {
+  if(changeTotal){
+    let totalPages = setTotalPages(filteredProducts, changeTotal);
+    if(totalPages < 1) totalPages = 1;
     updateState('totalPages', totalPages);
+    updateState('currentPage', 1);
   }
-  console.log(state);
   const pageNumbers = document.querySelector('.page-numbers');
   const prev = document.querySelector('.prev-page');
   const next = document.querySelector('.next-page');
