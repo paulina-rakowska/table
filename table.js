@@ -2,7 +2,7 @@ import { state, updateState, applyStateModification } from './state.js';
 import { attachSortEvents } from './sort.js';
 import { setFiltering, updateSlider } from './filter.js';
 import { attachSearchEvents } from './search.js';
-import { setTotalPages, renderPaginationButtons, attachPaginationEvents } from './pagination.js';
+import { setTotalPages, attachPaginationEvents } from './pagination.js';
 
 const tableOutput = document.getElementById("productData");
 const tableHeaders = document.querySelectorAll(".tab-column");
@@ -93,14 +93,13 @@ const initialize = async () => {
 
         updateState('products', products);
         updateState('displayedProducts', products); //at first all data will be displayed
-        const pagesCount = setTotalPages();
+        const pagesCount = setTotalPages(true);
         updateState("totalPages", pagesCount);
         updateState('priceMax', priceMax);
         updateState('priceMin', priceMin);
         updateState('initialPriceMax', priceMax);
         updateState('initialPriceMin', priceMin);
         updatePrices(state.priceMin, state.priceMax);
-        renderPaginationButtons();
         attachTableEvents();
         attachSortEvents(); // Function from `sort.js`
         setFiltering();    // Function from `filter.js`

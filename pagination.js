@@ -1,18 +1,27 @@
-import { state, applyStateModification  } from './state.js';
+import { state, updateState, applyStateModification  } from './state.js';
 
-function setTotalPages() {
-   let totalPages = Math.ceil(state.displayedProducts.length / state.itemsPerPage);
+function setTotalPages(filteredProducts) {
+   let products = filteredProducts ? filteredProducts : state.products;
+   let totalPages = Math.ceil(products.length / state.itemsPerPage);
    return totalPages;
 }
 
 function getPagedProducts(filteredProducts) {
+  console.log("getPagedProducts");
   const start = (state.currentPage - 1) * state.itemsPerPage;
   const end = start + state.itemsPerPage;
   let pagedProducts = filteredProducts.slice(start, end);
   return pagedProducts;
 }
 
-function renderPaginationButtons() {
+function renderPaginationButtons(filteredProducts) {
+  console.log("renderpagination");
+  let totalPages = setTotalPages(filteredProducts);
+  console.log(filteredProducts);
+  if(filteredProducts){
+    updateState('totalPages', totalPages);
+  }
+  console.log(state);
   const pageNumbers = document.querySelector('.page-numbers');
   const prev = document.querySelector('.prev-page');
   const next = document.querySelector('.next-page');
@@ -62,7 +71,6 @@ function attachPaginationEvents() {
       } else if (button.classList.contains('page-number')) {
         state.currentPage = parseInt(button.getAttribute('data-page'));
       }
-      renderPaginationButtons();
       applyStateModification();
     }
   });

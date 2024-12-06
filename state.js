@@ -2,7 +2,7 @@ import { renderTable } from './table.js';
 import { sortData } from './sort.js';
 import { filterData } from './filter.js';
 import { clearSearch } from './search.js';
-import { getPagedProducts } from './pagination.js';
+import { getPagedProducts, renderPaginationButtons } from './pagination.js';
 
 const state = {
   products: [],         // All products fetched from JSON
@@ -37,6 +37,10 @@ const setDisplayedProducts = () => {
   let filteredProducts = filterData(sortedProducts);
   let pagedProducts = getPagedProducts(filteredProducts);
   state.displayedProducts = pagedProducts;
+  console.log(filteredProducts.length);
+  console.log(state.products.length);
+
+  renderPaginationButtons(filteredProducts);
 };
 
 // Apply filter and sort logic
