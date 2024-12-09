@@ -89,7 +89,6 @@ const initialize = async () => {
         const products = await fetchData();
         const priceMax = findMaxPrice(products);
         const priceMin = findMinPrice(products, priceMax);
-        const allProducts = document.querySelector('.total-products');
 
         updateState('products', products);
         updateState('displayedProducts', products); //at first all data will be displayed
@@ -106,7 +105,6 @@ const initialize = async () => {
         attachSearchEvents();  // Function from `search.js`
         attachPaginationEvents(); // Function from `pagination.js` 
         applyStateModification();
-        allProducts.innerHTML = products.length;
     } catch (error) {
         console.error('Error initializing app:', error);
     }

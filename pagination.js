@@ -21,6 +21,7 @@ function renderPaginationButtons(filteredProducts, changeTotal) {
     updateState('currentPage', 1);
   }
   const displayedProducts = document.querySelector('.displayed-products');
+  const allProducts = document.querySelector('.total-products');
   const pageNumbers = document.querySelector('.page-numbers');
   const prev = document.querySelector('.prev-page');
   const next = document.querySelector('.next-page');
@@ -55,6 +56,8 @@ function renderPaginationButtons(filteredProducts, changeTotal) {
     }
     if(state.displayedProducts.length < state.itemsPerPage) displayedProducts.innerHTML = state.displayedProducts.length;
     else displayedProducts.innerHTML = state.itemsPerPage;
+    let filteredProductsCount = filteredProducts.length > 0 ? filteredProducts.length: 0;
+    allProducts.innerHTML = filteredProductsCount;
 }
 
 function attachPaginationEvents() {
