@@ -64,6 +64,7 @@ function attachSearchEvents() {
 
         timer = setTimeout(() => {
             updateState('searchQuery', searchPhrase);
+            updateState('currentPage', 1);
             applyStateModification();
         }, 500);
     });

@@ -37,7 +37,7 @@ const setDisplayedProducts = () => {
   let filteredProducts = filterData(sortedProducts);
   let pagedProducts = getPagedProducts(filteredProducts);
   state.displayedProducts = pagedProducts;
-  let filterProductsCount = filteredProducts.length > 0 ? filteredProducts.length : 1;
+  let filterProductsCount = filteredProducts.length;
 
   let changeTotal = Math.ceil(filterProductsCount / state.itemsPerPage) != state.totalPages ? true : false;
   renderPaginationButtons(filteredProducts, changeTotal);

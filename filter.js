@@ -49,6 +49,7 @@ const handleInputNumber = (e) => {
   }
   updateState('priceMin', minPrice);
   updateState('priceMax', maxPrice);
+  updateState('currentPage', 1);
   applyStateModification();
 }
 function generatePriceRanges(priceMin, priceMax, numRanges = 4) {
@@ -93,6 +94,7 @@ function createCheckboxes(rangeValues) {
             let checkboxesChecked = document.querySelectorAll('.tab-panel-checkboxes .checkbox-input:checked');
             let checked = [...checkboxesChecked].map(c => c.value);
             updateState('priceRanges', checked);
+            updateState('currentPage', 1);
             applyStateModification();
         });
     });
@@ -158,6 +160,7 @@ const addCategoryDropdown = (categorySelect) => {
     categorySelect.addEventListener('change', (e) => {
         if(e.target.value) {
             updateState('selectedCategory', parseInt(e.target.value));
+            updateState('currentPage', 1);
             applyStateModification();
         }
     });
@@ -186,6 +189,7 @@ const addPriceRangeSelection = () => {
           }
           updateState('priceMin', minVal);
           updateState('priceMax', maxVal);
+          updateState('currentPage', 1);
           applyStateModification();
         });
     });
@@ -200,6 +204,7 @@ const addStockQuantityFilter = () => {
     stockQuantityInput.addEventListener('change', (e) => {
         if(e.target.value) {
             updateState('stockQuantity', parseInt(e.target.value));
+            updateState('currentPage', 1);
             applyStateModification();
         }
     });
