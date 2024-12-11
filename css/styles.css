@@ -95,6 +95,22 @@ table img{
 	content: "";
 	vertical-align: bottom;
 }
+td[data-sort="ascending"]::after,
+td[data-sort="descending"]::after {
+    width: 20px;
+    height: 20px;
+    display: block;
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 33%;
+}
+td[data-sort="ascending"]::after{
+	background-image: url('../images/arrow-up.svg');
+}
+td[data-sort="descending"]::after{
+    background-image: url('../images/arrow-down.svg');
+}
 table.sortable thead {
 	display:none;
     background-color:#eee;
@@ -411,6 +427,11 @@ nav.tab-navigation .price-inputs .input-number {
 	.sortable td {
 		font-size: 13px;
 	}
+	td[data-sort="ascending"]::after,
+	td[data-sort="descending"]::after{
+		top: 7px;
+		left: 35%;
+	}
 }
 @media (min-width: 506px)  {
 	span.page-numbers {
@@ -469,6 +490,10 @@ nav.tab-navigation .price-inputs .input-number {
 	}
 	span.page-numbers {
 		flex: 0 0 auto;
+	}
+	td[data-sort="ascending"]::after,
+	td[data-sort="descending"]::after{
+		display: none;
 	}
 }
 @media (min-width: 1010px) {

@@ -1,5 +1,5 @@
 import { renderTable } from './table.js';
-import { sortData } from './sort.js';
+import { sortData, attachMobileSortEvents } from './sort.js';
 import { filterData } from './filter.js';
 import { clearSearch } from './search.js';
 import { getPagedProducts, renderPaginationButtons } from './pagination.js';
@@ -47,6 +47,7 @@ const setDisplayedProducts = () => {
 const applyStateModification = () => {
   setDisplayedProducts();
   renderTable();
+  attachMobileSortEvents();
 };
 
 // Enabling module loading (if needed)

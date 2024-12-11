@@ -48,5 +48,15 @@ function attachSortEvents() {
         });
     });
 }
+function attachMobileSortEvents () {
+  const tableMobileHeaders = document.querySelectorAll("#productData td");
+  [...tableMobileHeaders].map(header => {
+    header.addEventListener('click', e => {
+        let newSortKey = e.target.getAttribute('data-attr');
+        let tabHeader = document.querySelector('.tab-column[data-id="'+newSortKey+'"]');
+        tabHeader.click();
+    });
+});
+}
 
-export { attachSortEvents, sortData };
+export { attachSortEvents, attachMobileSortEvents, sortData };

@@ -99,8 +99,8 @@ function createCheckboxes(rangeValues) {
         });
     });
 }
-function updateSlider(minPrice, maxPrice) {          //update progressbar taking input type number values
-    range.style.left = (minPrice / Number(rangeInput[0].max)) * 100 + "%";
+function updateSlider(minPrice, maxPrice) {          //update progressbar taking input type number values\
+    range.style.left = (minPrice / Number(rangeInput[0].max)) * 100 + "0%";
     range.style.right = 100 - (maxPrice / Number(rangeInput[1].max)) * 100 + "%";
 }
 function getPriceRanges(product) {

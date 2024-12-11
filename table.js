@@ -1,5 +1,5 @@
 import { state, updateState, applyStateModification } from './state.js';
-import { attachSortEvents } from './sort.js';
+import { attachSortEvents, attachMobileSortEvents } from './sort.js';
 import { setFiltering, updateSlider } from './filter.js';
 import { attachSearchEvents } from './search.js';
 import { setTotalPages, attachPaginationEvents } from './pagination.js';
@@ -72,7 +72,8 @@ function getRow(product) {
     const objKeys = Object.keys(product);
     let row = `<tr>`;
     objKeys.forEach(key => {
-        row += `<td data-attr="${key}">${product[key]}</td>`;
+        let sortOrder = key == state.sortKey ? ' data-sort="'+state.sortOrder+'"' : '';
+        row += `<td data-attr="${key}"${sortOrder}>${product[key]}</td>`;
     });
     row += `</tr>`;
     return row;

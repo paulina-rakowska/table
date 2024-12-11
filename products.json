@@ -238,7 +238,7 @@
             "index": 27,
             "productName": "Iron",
             "category": "Home Appliances",
-            "price": 34.99,
+            "price": 684.99,
             "stock": 40,
             "rating": 3.7,
             "productionDate": "2019-12-23"
@@ -319,7 +319,7 @@
             "index": 36,
             "productName": "Electric Grill",
             "category": "Home Appliances",
-            "price": 59.99,
+            "price": 579.99,
             "stock": 18,
             "rating": 4.1,
             "productionDate": "2020-05-25"
@@ -337,7 +337,7 @@
             "index": 38,
             "productName": "Wheelchair",
             "category": "Health",
-            "price": 199.99,
+            "price": 999.99,
             "stock": 5,
             "rating": 4.6,
             "productionDate": "2023-09-20"
