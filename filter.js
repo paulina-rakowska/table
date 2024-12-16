@@ -29,22 +29,22 @@ const handleInputNumber = (e) => {
   if (maxPrice - minPrice >= priceGap && maxPrice <= rangeInput[1].max && minPrice >= rangeInput[0].min) {
     if (e.target.className.includes("price-input-min")) {
       rangeInput[0].value = minPrice;
-      range.style.left = (minPrice / Number(rangeInput[0].max)) * 100 + "%";
+      updateSlider(minPrice,null);
     } else {
       rangeInput[1].value = maxPrice;
-      range.style.right = 100 - (maxPrice / Number(rangeInput[1].max)) * 100 + "%";
+      updateSlider(null,maxPrice);
     }
   }
   else {       //incorrect value of input number price min or max
     if(e.target === priceInput[0]) {
         minPrice = (minPrice < rangeInput[0].min) ? rangeInput[0].min : maxPrice - priceGap;
         priceInput[0].value = rangeInput[0].value = minPrice;  //wrong minprice, correct it
-        range.style.left = (minPrice / rangeInput[0].max) * 100 + "%";
+        updateSlider(minPrice,null);
     }
     if(e.target === priceInput[1]) {
         maxPrice = (maxPrice > rangeInput[1].max ) ? rangeInput[1].max : minPrice + priceGap;
         priceInput[1].value = rangeInput[1].value = maxPrice;  //wrong maxprice, correct it
-        range.style.right = 100 - (priceInput[1].value / rangeInput[1].max) * 100 + "%";
+        updateSlider(null,maxPrice);
     }
   }
   updateState('priceMin', minPrice);
@@ -99,9 +99,9 @@ function createCheckboxes(rangeValues) {
         });
     });
 }
-function updateSlider(minPrice, maxPrice) {          //update progressbar taking input type number values\
-    range.style.left = (minPrice / Number(rangeInput[0].max)) * 100 + "0%";
-    range.style.right = 100 - (maxPrice / Number(rangeInput[1].max)) * 100 + "%";
+function updateSlider(minPrice, maxPrice, priceGap=100) {          //update progressbar taking input type number values\
+    if(minPrice) range.style.left = (minPrice / Number(rangeInput[0].max)) * priceGap + "0%";
+    if(maxPrice) range.style.right = 100 - (maxPrice / Number(rangeInput[1].max)) * priceGap + "%";
 }
 function getPriceRanges(product) {
     let priceRanges = [];
@@ -174,18 +174,17 @@ const addPriceRangeSelection = () => {
           if (maxVal - minVal < priceGap) {      //check if dragging bullet should be disabled
             if (e.target.className.includes("range-min")) {
               minVal = Number(maxVal - priceGap),
-              rangeInput[0].value = priceInput[0].value = minVal;   //stop left bullet as it is too close to right bullet, 100 gap allowed
-              range.style.left = (minVal / rangeInput[0].max) * priceGap  + "%";
+              rangeInput[0].value = priceInput[0].value = minVal;   //stop left bullet as it is too close to right bullet
+              updateSlider(minVal,null);
             } else {
               maxVal = Number(minVal + priceGap);
-              rangeInput[1].value = priceInput[1].value = maxVal;   //stop right bulllet as it is too close to left bullet, 100 gap allowed
-              range.style.right = 100 - (maxVal / rangeInput[1].max) * priceGap  + "%";
+              rangeInput[1].value = priceInput[1].value = maxVal;   //stop right bulllet as it is too close to left bullet
+              updateSlider(null,maxVal);
             }
           } else {                             //no need to disable dragging bullet, continue
             priceInput[0].value = minVal;
             priceInput[1].value = maxVal;
-            range.style.left = (minVal / rangeInput[0].max) * 100  + "%";
-            range.style.right = 100 - (maxVal / rangeInput[1].max) * 100  + "%";
+            updateSlider(minVal, maxVal);
           }
           updateState('priceMin', minVal);
           updateState('priceMax', maxVal);
